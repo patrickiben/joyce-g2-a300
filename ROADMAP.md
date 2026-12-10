@@ -1,0 +1,18 @@
+# Zero-Omission 16-Step Roadmap for $a = 1/300$ (Clean-Room)
+
+Target scale: $a = 1/300$ (dipole amplitude $B_a = a^4/4 = (5/6)^4 B_{1/250} = \frac{625}{1296} B_{1/250} \approx 0.482253\,B_{1/250}$).
+Core/collar radii: exact Eguchi-Hanson core $R \in [1/300, 1/20]$, transition collar $R \in [1/20, 11/100]$, outer tube $R \in [11/100, 3/25]$, far exterior $R \ge 3/25$.
+Target chord scale: $s = 1/12000$ ($s/a = 1/40$, preserving the exact bolt-unit chord length of $a = 1/250$).
+
+## Phase Status & Zero-Omission Checklist
+
+| Phase | Steps | Mathematical Component | Downstream Consumer | Status |
+|---|---|---|---|---|
+| **Phase 1** | Step 1 algebra | $35\times 35$ exact $G^{(2)}, G^{(3)}$ Gram matrices & $GL^+(7)$ $k^{13} < 15$ | Step 15, Sec. 6 | **CERTIFIED** (`step01_03_exact/`) |
+| **Phase 1** | Step 2 algebra + topology | Signed charts, quaternions, Prop. 2.3 $SO(4)$ bolt lift, Prop. 2.4 24-pair $G_{\mathrm{sym}}$ bolt lift, metric-map Gram, torsion $\sqrt{5}$, $\mathrm{pot}^*\mathrm{pot} = \frac{2}{3}I_4$, 48-axis separation, Joyce conjugacy | Steps 2, 3, 6 | **CERTIFIED** (`step01_03_exact/`) |
+| **Phase 1** | Step 2 continuum jets | Clean-room MPFR-192 Ewald Jacobi-4-square + sharp Gaussian Ewald bounds + 602-cell cover of $\Omega = \{R \ge 1/20\}$ (`k_g <= 1.0000133`, `Gamma <= 0.002765`, `Rm <= 1.35831`, `tau^2 <= 8.9926e-10`) | Steps 1, 3, 4, 5, 11, 12, 13 | **CERTIFIED** (`step02_jets/`, 11.9s) |
+| **Phase 1** | Step 3 coercivity + energy | Exact $63 + 71$ Sturm minors + stabilizer + Hardy core floor $16\pi^2 - 256/675 \ge 157.534$ + exterior Bochner floor $\ge 76.52439 > 76.5$ + $V_{\mathrm{quot}}$, $V_{\mathrm{cell}}$, Cor. 3.3(a),(b) | Steps 5, 6-14 | **CERTIFIED** (`step01_03_mpfr/`) |
+| **Phase 2** | Step 4 smooth trial | Globally $C^\infty$ zero trial $\tilde{u} \equiv 0 \in C^\infty_{\mathrm{inv}}(M, E)$ (0 seams, 0 interface premises!), exact-$\mathbb{Q}$ radial/PDE/cutoff proofs, MPFR-192 defect $D_0 = \frac{3748444179309}{125000000000000000} < \frac{3}{100000}$ and $W = 0/1$ | Step 15 | **CERTIFIED** (`step04_trial/`, 11.7s) |
+| **Phase 3** | Step 5 plain inverse | Clean-room exact-$\mathbb{Q}$ Weitzenbock/Bernstein proofs + MPFR-192 zero-receipt primitive/scalar closure ($r_b = 1/8$ flat-torus Green + Kato barriers), scaling box, 97-cell bolt bound, annulus/noncore majorants, and pair bounds certifying $K_\infty = \frac{4968016734309}{500000000000}$, $K_{1/2} = \frac{393062381421}{125000000000}$, $K = \frac{6540266259993}{500000000000} \le 13.080533$, $K D_0 \le 0.00039226$ | Steps 6, 15 | **CERTIFIED** (`step05_plain/`, 4.9s) |
+| **Phase 4** | Steps 6-14 diff. inverse | Clean-room core heat receiver on $\mathrm{EH}_1 \times T^3_{150}$ (`step06_09_core_model/`, zero `.npz` blobs), Step 10 compact-model discrepancy (`PRICE_CORE <= 30.491`, `PAIR_EXT_CORE <= 5.831`), Step 11 field bounds, Steps 12-14 pure MPFR-192 7D noncore enclosures (`R9 = 0`, `archived_receipts_used = 0`) certifying $\kappa = \frac{82973200152763}{250000000000} \le 331.8929$ and Banach contraction at $r = 1/1250$ (`margin >= 0.000040750 > 0`, `slope <= 0.917492 < 1`) | Step 15 | **CERTIFIED** (`step06_09_core_model/`, `step10_14_kappa/`) |
+| **Phase 5** | Steps 15-16 + Lean 4 + Manuscript | Exact rational contraction gate ($r = 1/1250$, $r + s\beta < 1/100$, self-map margin $\ge 0.000040750 > 0$, slope $\le 0.917492 < 1$, Stokes gauge $< 0.000327 < 1$) + Lean 4 machine-checked assembly (`lean4/`, zero `sorry`, zero custom axioms, zero Mathlib) + cross-track parity auditor + self-contained manuscript (`manuscript/paper_a300.pdf`) + unified isolated `replay_all.sh` + `SHA256SUMS.txt` | Final theorem | **CERTIFIED** (`lean4/`, `manuscript/`, `replay_all.sh`) |

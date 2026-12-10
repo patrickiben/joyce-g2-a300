@@ -1,0 +1,122 @@
+\begin{thebibliography}{10}
+
+\bibitem{Armstrong1968}
+M.~A. Armstrong.
+\newblock The fundamental group of the orbit space of a discontinuous group.
+\newblock {\em Mathematical Proceedings of the Cambridge Philosophical
+  Society}, 64(2):299--301, 1968.
+
+\bibitem{Bryant2006}
+Robert~L. Bryant.
+\newblock Some remarks on {$G_2$}-structures.
+\newblock In Selman Akbulut, Turgut {\"O}nder, and Ronald~J. Stern, editors,
+  {\em Proceedings of G{\"o}kova Geometry-Topology Conference 2005}, pages
+  75--109, Somerville, MA, 2006. International Press.
+
+\bibitem{deLaFourniere2026}
+Brieuc de~La~Fourni{\`e}re.
+\newblock A certified torsion-free {$G_2$} structure on a {TCS} neck model via
+  computer-assisted proof.
+\newblock Zenodo preprint, DOI: 10.5281/zenodo.19892350, 2026.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean}~4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{DouglasGomezSerranoLehmannPlattQi2026}
+Michael~R. Douglas, Javier G{\'o}mez-Serrano, Fabian Lehmann, Daniel Platt, and
+  Yidi Qi.
+\newblock A constructive computer-assisted existence proof for a {Calabi--Yau}
+  metric.
+\newblock Preprint, arXiv:2611.16908, 2026.
+
+\bibitem{DwivediPlattWalpuski2023}
+Shubham Dwivedi, Daniel Platt, and Thomas Walpuski.
+\newblock Associative submanifolds in {Joyce}'s generalised {Kummer}
+  constructions.
+\newblock {\em Communications in Mathematical Physics}, 401:2327--2353, 2023.
+
+\bibitem{FernandezGray1982}
+Marisa Fern{\'a}ndez and Alfred Gray.
+\newblock Riemannian manifolds with structure group {$G_2$}.
+\newblock {\em Annali di Matematica Pura ed Applicata (4)}, 132:19--45, 1982.
+
+\bibitem{FousseEtAl2007}
+Laurent Fousse, Guillaume Hanrot, Vincent Lef{\`e}vre, Patrick P{\'e}lissier,
+  and Paul Zimmermann.
+\newblock {MPFR}: A multiple-precision binary floating-point library with
+  correct rounding.
+\newblock {\em ACM Transactions on Mathematical Software}, 33(2):Article 13,
+  2007.
+
+\bibitem{FuLiuXiaoYau2026}
+Jixiang Fu, Jiuhe Liu, Yunyang Xiao, and Shing-Tung Yau.
+\newblock Explicit {Ricci}-flat metrics on a special {Schoen} threefold.
+\newblock Preprint, arXiv:2610.21932, 2026.
+
+\bibitem{GiaquintaMartinazzi2012}
+Mariano Giaquinta and Luca Martinazzi.
+\newblock {\em An Introduction to the Regularity Theory for Elliptic Systems,
+  Harmonic Maps and Minimal Graphs}, volume~11 of {\em Appunti. Scuola Normale
+  Superiore di Pisa (Nuova Serie)}.
+\newblock Edizioni della Normale, Pisa, 2nd edition, 2012.
+
+\bibitem{Iben2026a250}
+Patrick Iben.
+\newblock Tier~1 {Public} {Verification} {Kit} (v2) for ``{A} computer-assisted
+  existence proof for a metric of full {$G_2$} holonomy on a closed {Joyce}
+  manifold at {$a = 1/250$}''.
+\newblock Zenodo software deposit, concept DOI: 10.5281/zenodo.24940465
+  (version v2 DOI: 10.5281/zenodo.24940466), 2026.
+
+\bibitem{JoyceKarigiannis2021}
+Dominic Joyce and Spiro Karigiannis.
+\newblock A new construction of compact torsion-free {$G_2$}-manifolds by
+  gluing families of {Eguchi--Hanson} spaces.
+\newblock {\em Journal of Differential Geometry}, 117(2):255--343, 2021.
+
+\bibitem{Joyce1996I}
+Dominic~D. Joyce.
+\newblock Compact {Riemannian} 7-manifolds with holonomy {$G_2$}. {I}.
+\newblock {\em Journal of Differential Geometry}, 43(2):291--328, 1996.
+
+\bibitem{MyersSteenrod1939}
+Sumner~B. Myers and Norman~E. Steenrod.
+\newblock The group of isometries of a {Riemannian} manifold.
+\newblock {\em Annals of Mathematics (2)}, 40(2):400--416, 1939.
+
+\bibitem{Platt2025}
+Daniel Platt.
+\newblock Existence of torsion-free {$G_2$}-structures on resolutions of
+  {$G_2$}-orbifolds using weighted {H\"older} norms.
+\newblock {\em Communications in Analysis and Geometry}, 33(7):1511--1563,
+  2025.
+\newblock arXiv:2011.00482, ``Improved Estimates for $G_2$-structures on the
+  Generalised Kummer Construction''.
+
+\bibitem{SalamonSinghal2026}
+Simon Salamon and Ragini Singhal.
+\newblock New inhomogeneous nearly {$G_2$}-metric on the {Berger} space and a
+  sine cone desingularisation.
+\newblock Preprint, arXiv:2609.37265, 2026.
+
+\bibitem{WangMischaikowGameiro2026}
+Fengyang Wang, Konstantin Mischaikow, and Marcio Gameiro.
+\newblock A {Lean}~4 framework for the radii polynomial method.
+\newblock Preprint, arXiv:2610.02335, 2026.
+
+\bibitem{Wang2026AGAG}
+Qiu~Shi Wang.
+\newblock Computer-assisted construction of {$SU(2)$}-invariant negative
+  {Einstein} metrics.
+\newblock {\em Annals of Global Analysis and Geometry}, 69(3):Article 18, 2026.
+
+\bibitem{Warner1983}
+Frank~W. Warner.
+\newblock {\em Foundations of Differentiable Manifolds and {Lie} Groups},
+  volume~94 of {\em Graduate Texts in Mathematics}.
+\newblock Springer-Verlag, New York, 1983.
+
+\end{thebibliography}

@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A self-contained computer-assisted existence proof for a metric of full G2 holonomy on a closed Joyce manifold at a = 1/300},
+  pdfauthor={Patrick Iben},
+  pdfsubject={Differential Geometry; Computer-Assisted Proofs},
+  pdfkeywords={Special holonomy, torsion-free G2 structures, Joyce manifolds, Eguchi-Hanson resolution, computer-assisted proof, interval arithmetic, Lean 4}
+}
+
+\newcommand{\code}[1]{{\normalfont\ttfamily #1}}
+\emergencystretch=2em
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{certificate}[theorem]{Computer-Assisted Certificate}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Rm}{\operatorname{Rm}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\EH}{\mathrm{EH}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\phit}{\widetilde{\phi}}
+\newcommand{\ut}{\widetilde{u}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Rcal}{\mathcal{R}}
+
+\title{A self-contained computer-assisted existence proof for a metric of full $G_2$ holonomy on a closed Joyce manifold at $a = 1/300$}
+
+\author{Patrick Iben\\
+{\small Independent researcher, Saint Petersburg, Florida, United States}\\
+{\small Open Researcher and Contributor Identifier: \href{https://orcid.org/0009-0005-2443-7973}{0009-0005-2443-7973}}}
+
+\date{\vspace{-2.5em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the closed Eguchi--Hanson resolution $M$ of the flat orbifold $T^7/(\Z/2)^3$ (ambient period one), Joyce's gluing theorem guarantees a torsion-free $G_2$ three-form for small bolt scale $a$, without an explicit threshold. Fix bolt scale $a = 1/300$ and chord scale $s = 1/12000$. Starting from an explicit symmetry-invariant closed positive background three-form $\phi_a$ whose Chebyshev collar polynomials have exact rational coefficients, we prove existence of a smooth torsion-free $G_2$ three-form $\phit = \phi_a + d\eta$ in $[\phi_a]$ satisfying the parallel-transported $C^{0,1/2}$ bound $N_{1/12000}(\phit - \phi_a) \le 1/1250$ and full holonomy $\Hol(g_{\phit}) = G_2$. Every continuum estimate is computed from source in exact rational and outward-rounded multiple-precision interval arithmetic, with zero archived receipts, zero binary64 rounding allowances, and zero trial two-form $\ut \equiv 0$. Across $602$ exterior radial cells on $\{R \ge 1/20\}$ (with $\tau \equiv 0$ on the cores) we certify background torsion $\|\tau\|_{\infty,g} \le D_0 < 3 \times 10^{-5}$; combining these jets with exact-core and global operator enclosures gives $L^2$-coercivity $\lambda = 153/2$, plain inverse bound $K \le 13.080533$, and differentiated inverse bound $\kappa \le 331.892801$, yielding a strict Banach contraction on the ball of radius $r = 1/1250$ (contraction slope $\le 0.917492 < 1$). Elliptic bootstrapping, Stokes gauge removal, and Seifert--van Kampen complete the proof, while Lean~4 checks the rational witness, orbifold conjugacy, fixed-point, gauge-removal, and assembly theorems (zero \texttt{sorry}, zero custom axioms).
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.}\enspace Special holonomy; torsion-free $G_2$ structures; Joyce manifolds; Eguchi--Hanson resolution; computer-assisted proof; interval arithmetic; Lean~4.
+
+\smallskip
+\noindent\textbf{Mathematics Subject Classification (2020).}\enspace Primary 53C29. Secondary 53C25, 35J60, 65G20.
+
+\smallskip
+\setcounter{tocdepth}{1}
+\makeatletter
+{\small\renewcommand*{\l@section}{\@dottedtocline{1}{0pt}{1.6em}}\tableofcontents}
+\makeatother
+
+\clearpage
+
+\section{Introduction, main results, and proof overview}
+\label{sec:intro}
+
+\subsection{Background and motivation at \texorpdfstring{$a = 1/300$}{a = 1/300}}
+
+In his foundational work \cite{Joyce1996I}, Joyce constructed the first examples of closed Riemannian seven-manifolds with full holonomy $G_2$ by resolving flat orbifolds $T^7/\Gamma$ along singular three-tori with neighborhoods of the form $T^3 \times (\R^4/\{\pm 1\})$ using Eguchi--Hanson (EH) spaces with bolt scale $a > 0$, and perturbing the glued closed $G_2$ structure to a torsion-free structure in the same cohomology class for all sufficiently small $a$. Subsequent analytic work deepened this gluing framework: Platt established weighted H\"older estimates on generalized Kummer constructions \cite{Platt2025}, Joyce and Karigiannis extended Eguchi--Hanson gluing to associative singular loci carrying a nowhere-zero harmonic one-form \cite{JoyceKarigiannis2021}, and Dwivedi, Platt, and Walpuski constructed associative submanifolds in generalized Kummer constructions \cite{DwivediPlattWalpuski2023}.
+
+Because classical gluing theorems are asymptotic as $a \to 0^+$, they do not certify an explicit numerical value of $a$. In related special-holonomy and computer-assisted partial differential equation (PDE) settings, Fu, Liu, Xiao, and Yau \cite{FuLiuXiaoYau2026} obtained an explicit convergent series on a Schoen threefold for $0 < a \le 2^{-2260}$; Douglas, G\'omez-Serrano, Lehmann, Platt, and Qi \cite{DouglasGomezSerranoLehmannPlattQi2026} gave a computer-assisted fixed-point existence proof for a Calabi--Yau metric on the Fermat quartic; Wang \cite{Wang2026AGAG} constructed $SU(2)$-invariant negative Einstein metrics by computer-assisted proof; Salamon and Singhal \cite{SalamonSinghal2026} applied rigorous shooting to construct an inhomogeneous nearly parallel $G_2$ metric on the Berger space; de La Fourni\`ere \cite{deLaFourniere2026} certified a finite-dimensional ansatz on a twisted connected sum neck model; and Wang, Mischaikow, and Gameiro \cite{WangMischaikowGameiro2026} formalized a general radii-polynomial framework in Lean~4.
+
+The present paper constructs and certifies a direct, from-source existence proof on Joyce's closed resolution $M$ at bolt scale $a = 1/300$ and chord scale $s = 1/12000$ ($s/a = 1/40$), superseding an earlier software prototype at $a = 1/250$ \cite{Iben2026a250} that relied on archived continuum receipts and an $11$-stratum piecewise trial two-form. Three structural features make the proof at $a = 1/300$ completely self-contained from source code:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Exact-rational background collar:} The Chebyshev collar polynomials $P_{\mathrm{fit}}$ (degree $64$) and $P_\chi$ (degree $9$) are defined directly over $\Q$ (stored in \code{data/phi\_a300\_collar\_coeffs.json}), with dipole amplitude $B_a = a^4/4 = 1/32{,}400{,}000{,}000 = \tfrac{625}{1296}\,B_{1/250}$.
+\item \emph{Globally smooth zero trial ($\ut \equiv 0$):} Because dipole-compensated collar torsion scales like $O(a^4)$, the background torsion at $a = 1/300$ is already small enough across all of $M$ to set $\ut \equiv 0$, yielding zero trial-norm cost and eliminating all radial mesh seams, Hermite bridges, warped-radius switches, and piecewise second-derivative premises.
+\item \emph{Complete source-to-certificate regeneration:} Every continuum bound entering the fixed-point map (the $602$-cell physical jet cover, global $L^2$-coercivity, plain inverse, run-time 1D Chebyshev core resolvent and $7 \times 240$-box heat receiver on $\EH_1 \times T^3_{150}$, compact-to-model discrepancy, undifferentiated field envelopes, and zero-padding noncore 7D enclosures) is computed directly in pure exact $\Q$ (Python \code{Fraction}) and outward-rounded C11 interval arithmetic using the GNU Multiple Precision Arithmetic Library (GMP) and the GNU Multiple Precision Floating-Point Reliable (MPFR) library, with exact rational witness inequalities and abstract assembly machine-checked in Lean~4.
+\end{enumerate}
+
+\subsection{Statement of main results}
+
+Let $M$ denote the smooth compact Eguchi--Hanson resolution of the flat orbifold $T^7/\Gamma$, where $\Gamma \cong (\Z/2)^3$ is generated in unit-period coordinates $x \in (\R/\Z)^7$ by
+\begin{equation}
+\label{eq:gamma-generators}
+\begin{aligned}
+\alpha_{\mathrm{orb}}(x) &= (x_1, x_2, x_3, -x_4, -x_5, -x_6, -x_7),\\
+\beta_{\mathrm{orb}}(x)  &= (x_1, -x_2, -x_3, x_4, x_5, \tfrac{1}{2} - x_6, -x_7),\\
+\gamma_{\mathrm{orb}}(x) &= (-x_1, x_2, -x_3, x_4, \tfrac{1}{2} - x_5, x_6, \tfrac{1}{2} - x_7).
+\end{aligned}
+\end{equation}
+Let $G_{\mathrm{sym}} = \Gamma \times \bigl((\tfrac{1}{2}\Z)^7/\Z^7\bigr) \cong (\Z/2)^{10}$ be the affine symmetry group of order $1{,}024$ on $T^7$, acting smoothly on $M$ through its quotient $G_{\mathrm{sym}}/\Gamma$ of order $128$; throughout, the subscript $\mathrm{inv}$ denotes $G_{\mathrm{sym}}$-invariant sections. Section~\ref{sec:geometry} defines the smooth $G_{\mathrm{sym}}$-invariant closed positive three-form $\phi_a$ on $M$ at bolt scale $a = 1/300$, its induced Riemannian metric $g = g_{\phi_a}$, Hodge star $* = *_{\phi_a}$, type-14 bundle $E = \Lambda^2_{14}(\phi_a) = \{\beta \in \Lambda^2 T^*M : \beta \wedge *\phi_a = 0\}$, and torsion two-form $\tau \in C^\infty_{\mathrm{inv}}(M, E)$ satisfying $d\Theta(\phi_a) = \tau \wedge \phi_a$ where $\Theta(\phi) = *_\phi\phi$.
+
+Pointwise exterior inner products $\langle\cdot,\cdot\rangle_g$ and norms $|\cdot|_g$ are normalized so that increasing wedges of a $g$-orthonormal coframe are orthonormal ($|\phi_a|_g = \sqrt{7}$); $(\alpha, \beta)_g := \int_M \langle\alpha, \beta\rangle_g\,d\mu_g$ denotes the global $L^2(g)$ inner product, and $\|\cdot\|_{\infty,g} := \sup_{x \in M} |\cdot|_g$ denotes the global supremum norm. Fix the chord scale $s = 1/12000$. For a continuous three-form $v$ on $M$, define the parallel-transported $C^{0,1/2}$ norm
+\begin{equation}
+\label{eq:ns-norm}
+N_s(v) \;=\; \sup_{x \in M} |v(x)|_g \;+\; \sup_{\substack{0 < d_g(x,y) \le s \\ \gamma \text{ minimizing}}} \sqrt{\frac{s}{d_g(x,y)}}\,\bigl|v(y) - \Pcal_\gamma v(x)\bigr|_g,
+\end{equation}
+where $\Pcal_\gamma$ denotes Levi-Civita parallel transport on three-forms from $x$ to $y$ along a minimizing $g$-geodesic $\gamma$.
+
+\begin{theorem}[Existence and global perturbation bound at $a = 1/300$]
+\label{thm:main}
+For the explicit closed positive $G_2$ background three-form $\phi_a$ on $M$ at bolt scale $a = 1/300$ defined in Section~\ref{sec:geometry} (with Theorem~\ref{thm:coercivity} and Certificates~\ref{cert:step2}, \ref{cert:step4}, \ref{cert:step5}, and~\ref{cert:step14} verified from source by the accompanying exact-$\Q$ and outward-rounded C11/GMP/MPFR programs), there exists a smooth $G_{\mathrm{sym}}$-invariant two-form $\eta \in C^\infty(M, E)$ such that
+\begin{equation}
+\label{eq:solution-form}
+\phit \;=\; \phi_a + d\eta
+\end{equation}
+is positive, closed, and coclosed ($d\phit = 0$ and $d\Theta(\phit) = 0$), and therefore defines a torsion-free $G_2$ structure representing $[\phi_a] \in H^3(M, \R)$. Moreover, with the exact rational radius
+\begin{equation}
+\label{eq:radius-r}
+r \;=\; \frac{1}{1250} \;=\; 0.0008,
+\end{equation}
+the correction satisfies
+\begin{equation}
+\label{eq:main-bound}
+N_{1/12000}(\phit - \phi_a) \;\le\; \frac{1}{1250}.
+\end{equation}
+In particular, $\Hol(g_{\phit}) \subseteq G_2$.
+\end{theorem}
+
+\begin{corollary}[Full $G_2$ holonomy]
+\label{cor:full-holonomy}
+The compact Riemannian seven-manifold $(M, g_{\phit})$ defined by the torsion-free $G_2$ structure $\phit$ of Theorem~\ref{thm:main} satisfies $\Hol(g_{\phit}) = G_2$.
+\end{corollary}
+
+\begin{proof}
+Let $X = |T^7/\Gamma|$ denote the underlying topological space of $T^7/\Gamma$. Conjugating the generators \eqref{eq:gamma-generators} by the signed coordinate reversal $R_{\mathrm{rev}}(x_1, \dots, x_7) = (x_7, x_6, x_5, x_4, x_3, x_2, -x_1)$ on $(\R/\Z)^7$ (verified in exact $\Q$ and in the Lean~4 module \code{G2Proof.JoyceTopology}) gives
+\begin{align*}
+(R_{\mathrm{rev}} \circ \alpha_{\mathrm{orb}} \circ R_{\mathrm{rev}}^{-1})(y) &= (-y_1, -y_2, -y_3, -y_4, y_5, y_6, y_7),\\
+(R_{\mathrm{rev}} \circ \beta_{\mathrm{orb}} \circ R_{\mathrm{rev}}^{-1})(y)  &= (-y_1, \tfrac{1}{2} - y_2, y_3, y_4, -y_5, -y_6, y_7),\\
+(R_{\mathrm{rev}} \circ \gamma_{\mathrm{orb}} \circ R_{\mathrm{rev}}^{-1})(y) &= (\tfrac{1}{2} - y_1, y_2, \tfrac{1}{2} - y_3, y_4, -y_5, y_6, -y_7),
+\end{align*}
+which coincide identically with equations (10)--(12) of Joyce \cite[\S2.1]{Joyce1996I}. Directly, writing $X \cong \R^7/G$ where $G$ is generated by $\Z^7$ and the three affine lifts above, Armstrong's theorem \cite{Armstrong1968} gives $\pi_1(X) \cong G/N$ where $N$ is the normal subgroup generated by elements with fixed points. Each displayed affine involution fixes a point in $\R^7$, and each coordinate $y_i$ is negated by at least one of the three maps ($y_1,\dots,y_4$ by the first, $y_5, y_6$ by the second, $y_7$ by the third), so its composition with the unit translation in $y_i$ also fixes a point; hence $N$ contains the three involutions and all seven unit translations, giving $N = G$ and $\pi_1(X) = 1$.
+
+By Proposition~\ref{prop:atlas}, the singular locus of $X$ consists of twelve disjoint three-tori with neighborhoods $T^3 \times C(\RP^3)$. Replacing each cone $C(\RP^3)$ by the truncated Eguchi--Hanson space $U_{\EH}$ (which deformation retracts onto $S^2$ with $\partial U_{\EH} = \RP^3$) induces on every boundary $T^3 \times \RP^3$ the identical fundamental-group projection $\pi_1(T^3 \times \RP^3) \cong \Z^3 \times \Z/2 \to \Z^3$. Applying Seifert--van Kampen inductively across the twelve disjoint surgeries (\code{G2Proof.\allowbreak Topology.\allowbreak van\_\allowbreak kampen\_\allowbreak surgery\_\allowbreak simply\_\allowbreak connected}) yields $\pi_1(M) \cong \pi_1(X) = 1$, and Joyce's holonomy criterion \cite[Lemma~1.1.3]{Joyce1996I} gives $\Hol(g_{\phit}) = G_2$.
+\end{proof}
+
+\subsection{Architecture of the gauge-fixed fixed-point scheme}
+\label{sec:architecture}
+
+Following Joyce's gauge-fixed formulation, we seek $\eta \in H^1_{\mathrm{inv}}(M, E)$ solving
+\begin{equation}
+\label{eq:nonlinear-pde}
+P_{14} * d\Bigl[\Theta(\phi_a + d\eta) - \tfrac{3}{2}(\delta\eta)\wedge\phi_a\Bigr] \;=\; 0,
+\end{equation}
+where $P_{14}$ is the $g$-orthogonal projection onto $E = \Lambda^2_{14}(\phi_a)$ and $\delta = \delta_g$. Writing $\Theta(\phi_a + w) = \Theta(\phi_a) + D\Theta_{\phi_a}(w) + \Psi(w)$ and integrating by parts against $v \in H^1_{\mathrm{inv}}(M, E)$ yields the symmetric bilinear form
+\begin{equation}
+\label{eq:weak-form}
+Q(u, v) \;=\; (du, dv)_g + (\delta u, \delta v)_g - \tfrac{1}{3}(\langle\tau, u\rangle_g, \langle\tau, v\rangle_g)_g.
+\end{equation}
+Two linear inverses share $Q$ on $H^1_{\mathrm{inv}}(M, E)$: the \emph{plain inverse} $Ac$ solving $Q(Ac, v) = (c, v)_g$ for $c \in L^\infty_{\mathrm{inv}}(M, E)$, and the \emph{differentiated inverse} $T\omega$ solving $Q(T\omega, v) = -(\omega, dv)_g$ for $\omega \in C^{0,1/2}_{\mathrm{inv}}(M, \Lambda^3)$. With $w = d\eta$ and the smooth zero trial $\ut \equiv 0$, equation \eqref{eq:nonlinear-pde} becomes $w = \Fcal(w) := dA\tau - dT(*\Psi(w))$, governed by four certified continuum bounds in $N_s$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Zero-trial torsion defect (Section~\ref{sec:step4}):} $\ut \equiv 0$, $W = N_s(d\ut) = 0$, and $\|\tau\|_{\infty,g} \le D_0$, whence $N_s(dA\tau) \le L := W + K D_0 = K D_0$.
+\item \emph{Plain inverse bound (Section~\ref{sec:step5}):} $N_s(dAc) \le K\,\|c\|_{\infty,g}$ with $K = K_\infty + K_{1/2}$ (point and H\"older components).
+\item \emph{Differentiated inverse bound (Section~\ref{sec:steps6-14}):} $N_s(dT\omega) \le \kappa\,N_s(\omega)$.
+\item \emph{Nonlinear Taylor bound (Section~\ref{sec:step1}):} $N_s(*\Psi(w)) \le \tfrac{1}{2}(a_0 + b_0 r)r^2$ and $N_s(*[\Psi(w_1) - \Psi(w_2)]) \le (a_0 + b_0 r)r\,N_s(w_1 - w_2)$ whenever $r + s\beta \le 1/100$ and $N_s(w), N_s(w_i) \le r$, with explicit constants $a_0, b_0, \beta$ defined in Proposition~\ref{prop:nonlinear}.
+\end{enumerate}
+The $16$-step proof pipeline assembles these ingredients in Sections~\ref{sec:geometry}--\ref{sec:fixed-point}: nonlinear Taylor bounds (Step~1), physical metric jets (Step~2), global $L^2$-coercivity (Step~3), zero-trial defect (Step~4), plain inverse (Step~5), differentiated inverse (Steps~6--14), rational witness gate (Step~15), and fixed-point regularity and gauge removal (Step~16).
+
+\section{Orbifold resolution, explicit background three-form \texorpdfstring{$\phi_a$}{phi\_a}, and metric jets}
+\label{sec:geometry}
+
+\subsection{Affine orbifold atlas, 48 lifted axes, and signed chart matrices}
+
+\begin{proposition}[Singular locus and exact tube separation]
+\label{prop:atlas}
+The group $\Gamma = \langle \alpha_{\mathrm{orb}}, \beta_{\mathrm{orb}}, \gamma_{\mathrm{orb}} \rangle \subset \mathrm{Aff}(T^7)$ has order $8$. Each generator fixes $16$ three-tori in $T^7$, while the remaining four non-identity elements act freely. The $48$ fixed three-tori partition into $12$ $\Gamma$-orbits of size $4$, with exact minimum squared flat-torus distance $1/16$ (distance $1/4$ modulo $\Z^7$) between distinct axes; in particular, tubes of normal radius $0.12 < 1/8$ around all $48$ axes are mutually disjoint with positive clearance.
+\end{proposition}
+
+\begin{proof}
+Each generator negates four coordinates ($2^4 = 16$ fixed tori), whereas each product $\alpha_{\mathrm{orb}}\beta_{\mathrm{orb}}$, $\alpha_{\mathrm{orb}}\gamma_{\mathrm{orb}}$, $\beta_{\mathrm{orb}}\gamma_{\mathrm{orb}}$, and $\alpha_{\mathrm{orb}}\beta_{\mathrm{orb}}\gamma_{\mathrm{orb}}$ shifts at least one $+1$-eigenvalue coordinate by $1/2 \pmod 1$. Exhaustive exact-rational enumeration of all $\binom{48}{2} = 1{,}128$ pairs (\code{step01\_03\_exact/\allowbreak test\_topology\_\allowbreak and\_bolt\_exact.py}) verifies the $12$ orbits of size $4$ and minimum squared separation $1/16 > (2 \cdot 12/100)^2 = 36/625$.
+\end{proof}
+
+Define the canonical flat $G_2$ three-form $\phi_{\mathrm{canon}}$ on $T^7$ and local model flat three-form $\phi_{\mathrm{local}}$ on $\R^4_q \times T^3_y$ by
+\begin{align}
+\phi_{\mathrm{canon}} &= dx^{123} + dx^{145} + dx^{167} + dx^{246} - dx^{257} - dx^{347} - dx^{356}, \label{eq:phi-canon}\\
+\phi_{\mathrm{local}} &= -dy^{123} - dy^1 \wedge (dq^{14} + dq^{23}) - dy^2 \wedge (dq^{13} - dq^{24}) - dy^3 \wedge (dq^{12} + dq^{34}). \label{eq:phi-local}
+\end{align}
+
+\begin{proposition}[Signed orthogonal chart matrices and flat pullbacks]
+\label{prop:charts}
+For each family $\sigma \in \{\alpha, \beta, \gamma\}$ and fixed-axis base point $x_{\mathrm{center}} \in (\tfrac{1}{4}\Z)^7$ of Proposition~\ref{prop:atlas}, define the linear map $J_\sigma \colon \R^4 \times \R^3 \to \R^7$ descending modulo $\Z^7$ to $x - x_{\mathrm{center}} \equiv J_\sigma(q, y) \pmod{\Z^7}$ by
+\begin{equation}
+\label{eq:chart-matrices}
+\begin{aligned}
+J_\alpha(q, y) &= (-y_3,\; -y_2,\; y_1,\; q_1,\; q_2,\; q_3,\; q_4),\\
+J_\beta(q, y)  &= (-y_3,\; q_1,\; q_2,\; y_2,\; -y_1,\; q_3,\; q_4),\\
+J_\gamma(q, y) &= (q_1,\; y_3,\; q_2,\; y_2,\; q_3,\; y_1,\; q_4).
+\end{aligned}
+\end{equation}
+Each $J_\sigma \in O(7)$ has $\det(J_\sigma) = -1$ and satisfies $J_\sigma^* \phi_{\mathrm{canon}} = \phi_{\mathrm{local}}$. Moreover, $G_{\mathrm{sym}}$ preserves $\phi_{\mathrm{canon}}$ and permutes the $48$ tubes by signed isometries preserving $R = |q|$ and tangent half-period lattice $(\tfrac{1}{2}\Z)^3$.
+\end{proposition}
+
+\begin{proof}
+Verified by exact rational matrix arithmetic in \code{step01\_03\_exact/\allowbreak test\_steps\_1\_2\_3\_\allowbreak exact\_a300.py}; $\Gamma$- and half-translation invariance of $\phi_{\mathrm{canon}}$ follow directly from \eqref{eq:gamma-generators} and constant coefficients.
+\end{proof}
+
+The global clearance $R(x)$ (Eguchi--Hanson radius on each resolved core, shortest flat-torus normal distance modulo $\Z^7$ to a lifted axis outside) satisfies $R(M) \subseteq [a, 1/2]$ because each of the four reduced normal coordinates to the nearest axis of a fixed family has magnitude at most $1/4$.
+
+\subsection{Eguchi--Hanson core coframe and isometric heat-model identification}
+
+For $q = (q_1, q_2, q_3, q_4) \in \R^4 \setminus \{0\}$ and $R = |q|$, define the integer quaternion matrices
+\begin{equation}
+\label{eq:quat-triple}
+J_1 q = (-q_4, -q_3, q_2, q_1), \qquad
+J_2 q = (-q_3, q_4, q_1, -q_2), \qquad
+J_3 q = (-q_2, q_1, -q_4, q_3),
+\end{equation}
+satisfying $J_i^T = -J_i$, $J_i^2 = -I_4$, $J_i J_j = -J_k$ cyclically, and left-invariant forms $\sigma_i = 2\langle J_i q, dq\rangle / R^2$ on $S^3/\{\pm 1\}$ satisfying $d\sigma_i = -\sigma_j \wedge \sigma_k$. Fix the bolt scale $a = 1/300$. On the exact core $a < R \le b := 1/20$, put
+\begin{equation}
+\label{eq:eh-core}
+F(R) = 1 - \frac{a^4}{R^4}, \qquad f(R) = \sqrt{F(R)}, \qquad q_0(R) = \frac{R^2}{4}, \qquad p(R) = \frac{\sqrt{R^4 - a^4}}{4} = \frac{R^2 f(R)}{4},
+\end{equation}
+with orthonormal coframe $e^0 = dR/f$, $e^1 = \tfrac{R}{2}\sigma_1$, $e^2 = \tfrac{R}{2}\sigma_2$, $e^3 = \tfrac{Rf}{2}\sigma_3$, radial potentials $(p_1, p_2, p_3) = (p, p, q_0)$, and closed torsion-free core three-form
+\begin{equation}
+\label{eq:phi-core}
+\phi_a\big|_{1/300 < R \le 1/20} \;=\; -dy^{123} - \sum_{i=1}^3 dy^i \wedge d(p_i \sigma_i) \;=\; -dy^{123} - \sum_{i=1}^3 dy^i \wedge (e^{0i} - e^{jk}),
+\end{equation}
+extending smoothly across the bolt $R = a$ to the Riemannian product $g_{\EH, a} \oplus g_{T^3}$ \cite[\S\S1.3, 2.2]{Joyce1996I}.
+
+\begin{proposition}[Isometric identification across the bolt with the Maurer--Cartan heat model]
+\label{prop:core-id}
+With cyclic permutation $(\nu(1), \nu(2), \nu(3)) = (3, 1, 2)$, set $s_i = -\sigma_{\nu(i)}$ and $dt^i = -dy^{\nu(i)}$ on $a < R \le 1/20$. Then $ds_i = s_j \wedge s_k$ cyclically, $s_1 = -\sigma_3$ is the short Hopf fiber carrying scale $Rf/2$, and the model product three-form $dt^{123} - \sum_{i=1}^3 dt^i \wedge (e_{\mathrm{mod}}^{0i} + e_{\mathrm{mod}}^{jk})$ (with $e_{\mathrm{mod}}^0 = dR/f$, $e_{\mathrm{mod}}^1 = \tfrac{Rf}{2}s_1$, $e_{\mathrm{mod}}^{2,3} = \tfrac{R}{2}s_{2,3}$) equals \eqref{eq:phi-core}. Modulo the eight axial half-translations in $G_{\mathrm{sym}}$, this identification extends smoothly across the bolt $R = a$ as a Riemannian isometry onto the truncated core $\{a \le R \le 1/20\} \times T^3_{1/2} \subset \EH_a \times T^3_{1/2}$ (rescaling in bolt units $\rho = R/a$ to $\{1 \le \rho \le 15\} \times T^3_{150} \subset \EH_1 \times T^3_{150}$), preserving all $G_2$ bundle projections, Levi-Civita transport, radial measure $\pi^2 R^3\,dR$ times probability Haar measure on $S^3/\{\pm 1\}$, and period-$1/2$ torus volume $1/8$.
+\end{proposition}
+
+\begin{proof}
+Set $\varpi_i := e_{\mathrm{mod}}^{0i} + e_{\mathrm{mod}}^{jk}$ (cyclic). The exterior algebra identities $ds_i = s_j \wedge s_k$, $\varpi_i = -d(p_{\nu(i)}\sigma_{\nu(i)})$, and $dt^{123} - \sum_i dt^i \wedge \varpi_i = \phi_a$ follow from $\nu$ being even, while $t^i = -y^{\nu(i)}$ preserves $\Z^3$ and $(\tfrac{1}{2}\Z)^3$. On $\R^4$, $(I_1, I_2, I_3) = (-J_3, -J_1, -J_2)$ satisfy $I_1 I_2 = I_3$, and the orthogonal matrix $P(q_1, q_2, q_3, q_4) = (q_1, -q_2, -q_4, -q_3) \in SO(4)$ commutes with $\{\pm 1\}$ and conjugates standard left quaternion multiplication $(\mathfrak{L}_1, \mathfrak{L}_2, \mathfrak{L}_3)$ on $\mathbb{H} \cong \C^2$ to $(I_1, I_2, I_3)$ (verified in exact $\Q$ in \code{step01\_03\_exact/\allowbreak test\_topology\_\allowbreak and\_bolt\_exact.py}). In complex coordinates $(z_1, z_2) = (q_1 + i q_2, q_3 + i q_4)$ (where $i$ acts as $J_3$) and warped Eguchi--Hanson blow-up charts $(\zeta_1, \zeta_2) = (f(R)z_1^2, z_2/z_1)$ and $(\tilde{\zeta}_1, \tilde{\zeta}_2) = (f(R)z_2^2, z_1/z_2)$ on $\mathcal{O}_{\mathbb{CP}^1}(-2)$ (via $\hat{z} = \sqrt{f(R)}\,z$, so $R^4 = a^4 + |\zeta_1|^2(1 + |\zeta_2|^2)^2$ and the bolt $R = a$ is $\zeta_1 = \tilde{\zeta}_1 = 0$), $P$ preserves $f(R)$ and acts smoothly across the bolt via $(\zeta_1, \zeta_2) \mapsto (\overline{\zeta}_1, -i\overline{\zeta}_2)$ and $(\tilde{\zeta}_1, \tilde{\zeta}_2) \mapsto (-\overline{\tilde{\zeta}}_1, i\overline{\tilde{\zeta}}_2)$. Since the resulting smooth diffeomorphism pulls back the positive model three-form to $\phi_a$ on the dense open set $R > a$, hence everywhere by continuity, it preserves the induced Riemannian metric everywhere (and is a smooth Riemannian isometry, cf.\ Myers--Steenrod \cite{MyersSteenrod1939}), preserving Levi-Civita transport and all $G_2$ type projections.
+\end{proof}
+
+\subsection{Exact-rational transition collar, periodic dipole kernel, and smooth joins}
+
+Using the standard $C^\infty$ step $S(R; r_0, r_1) = \bigl(1 + \exp(\tfrac{1}{t} - \tfrac{1}{1-t})\bigr)^{-1}$ for $t = (R - r_0)/(r_1 - r_0) \in (0, 1)$ (extended by $0$ for $R \le r_0$ and $1$ for $R \ge r_1$) and bump $B_{\mathrm{sm}}(R) = \exp\bigl(1 - (1 - \xi^2)^{-1}\bigr)$ for $\xi = (R - 2/25)/(3/100) \in (-1, 1)$ (extended by $0$ for $|\xi| \ge 1$) on $[1/20, 11/100]$, put $B_a = a^4/4 = 1/32{,}400{,}000{,}000$, $S_0(R) = S(R; 3/50, 1/10)$, $k_{\mathrm{EH}}(R) = B_a / (\sqrt{R^4 - a^4} + R^2)$, and $p_{\mathrm{old}}(R) = q_0(R) - (1 - S_0(R))k_{\mathrm{EH}}(R)$. Let $P_{\mathrm{fit}}(R) = \sum_{n=0}^{64} c_n T_n(\xi)$ and $P_\chi(R) = \sum_{n=0}^{9} \tilde{c}_n T_n(\xi)$ be the fixed exact-rational Chebyshev polynomials with coefficients $c_n, \tilde{c}_n \in \Q$ recorded in \code{data/phi\_a300\_collar\_coeffs.json} (obtained by scaling the $a = 1/250$ radial fit by $(250/300)^4 = 625/1296$ over $\Q$). Define the radial collar potentials by
+\begin{equation}
+\label{eq:radial-potentials}
+\begin{aligned}
+u_{\mathrm{rad}}(R) &= \frac{B_a S_0(R)}{R^3} + B_{\mathrm{sm}}(R) P_{\mathrm{fit}}(R), \quad
+\chi(R) = S(R; 1/20, 11/100) + B_{\mathrm{sm}}(R) P_\chi(R),\\
+\ell_{\mathrm{old}}(R) &= \left(\frac{p_{\mathrm{old}} p_{\mathrm{old}}'}{q_0 q_0'}\right)^{1/6}, \quad
+b_{1,\mathrm{old}} = \frac{R}{2}\ell_{\mathrm{old}}, \quad
+b_{3,\mathrm{old}} = \frac{p_{\mathrm{old}}}{\ell_{\mathrm{old}} b_{1,\mathrm{old}}},\\
+P_1(R) &= P_2(R) = p_{\mathrm{old}} - \tfrac{1}{3} u_{\mathrm{rad}} b_{1,\mathrm{old}} \ell_{\mathrm{old}}, \quad
+P_3(R) = q_0 + \tfrac{2}{3} u_{\mathrm{rad}} b_{3,\mathrm{old}} \ell_{\mathrm{old}}^{-2},
+\end{aligned}
+\end{equation}
+and set $\phi_{\mathrm{rad}} = -dy^{123} - \sum_{i=1}^3 dy^i \wedge d(P_i(R)\sigma_i)$. Let $\Phi(q)$ be the Ewald four-dimensional periodic Green potential on $(\R/\Z)^4 \setminus \{0\}$ solving $-\Delta_q\Phi = 4\pi^2(\delta_0 - 1)$, $E_{\mathrm{dip}}(q) = -\tfrac{1}{2}\nabla\Phi(q) = q/|q|^4 + E_{\mathrm{reg}}(q)$, and $\mathrm{pot}(E_{\mathrm{dip}}) = \sum_{j=1}^3 \mathfrak{w}_j \sum_{m=1}^4 (J_j E_{\mathrm{dip}})_m\,dq^m \wedge dy^j$ with $\mathfrak{w} = (1/3, 1/3, -2/3)$. Summing $B_a\,\mathrm{pot}(E_{\mathrm{dip}})$ over all $48$ axes via \eqref{eq:chart-matrices} defines $\eta_B$ and $\phi_a|_{R \ge 11/100} = \phi_{\mathrm{canon}} + d\eta_B$. On each collar $1/20 \le R \le 11/100$, with $\beta_{\mathrm{reg}} = \eta_B - B_a\,\mathrm{pot}(q/R^4)$ and orthogonal type-14 projection $\Pi_{\mathrm{old}}$ of $\phi_{\mathrm{old}} = -dy^{123} - dy^1 \wedge d(p_{\mathrm{old}}\sigma_1) - dy^2 \wedge d(p_{\mathrm{old}}\sigma_2) - dy^3 \wedge d(q_0\sigma_3)$, set
+\begin{equation}
+\label{eq:phi-collar}
+\phi_a\big|_{1/20 \le R \le 11/100} \;=\; \phi_{\mathrm{rad}} + d\bigl(\Pi_{\mathrm{old}}(\chi(R)\,\beta_{\mathrm{reg}})\bigr).
+\end{equation}
+
+\begin{proposition}[Smooth gluing, exact dipole cancellation, and $G_{\mathrm{sym}}$-invariance]
+\label{prop:smooth-join}
+The local forms \eqref{eq:phi-core}, \eqref{eq:phi-collar}, and $\phi_{\mathrm{canon}} + d\eta_B$ agree to all derivative orders across $R = 1/20$ and $R = 11/100$, defining a global smooth $G_{\mathrm{sym}}$-invariant closed three-form $\phi_a \in \Omega^3(M)$.
+\end{proposition}
+
+\begin{proof}
+At $R = 1/20$, $S_0$, $S(\cdot; 1/20, 11/100)$, and $B_{\mathrm{sm}}$ vanish to infinite order, so $P_{1,2} = p$, $P_3 = q_0$, $\chi = 0$, matching \eqref{eq:phi-core}. At $R = 11/100$, $1 - S_0$, $1 - S(\cdot; 1/20, 11/100)$, and $B_{\mathrm{sm}}$ vanish to infinite order, giving $P_j - q_0 = -\mathfrak{w}_j B_a / (2R^2)$ whose radial primitive $\sum_j dy^j \wedge (P_j - q_0)\sigma_j = B_a\,\mathrm{pot}(q/R^4)$ lies in $\Lambda^2_{14}(\phi_{\mathrm{local}})$ (verified in exact $\Q$ alongside $\mathrm{pot}^*\mathrm{pot} = \tfrac{2}{3}I_4$ and symmetric-gradient derivative symbol $D_{\mathrm{pot}}$ of $d \circ \mathrm{pot}$ with $D_{\mathrm{pot}}^* D_{\mathrm{pot}}$ spectrum $\{4/3, 8/9^{\times 3}, 2/9^{\times 6}\}$ in \code{step01\_03\_exact/\allowbreak test\_topology\_\allowbreak and\_bolt\_exact.py}); since $\mathrm{pot}(E_{\mathrm{dip}}) \in \Lambda^2_{14}(\phi_{\mathrm{local}})$ and $J_\sigma^*\phi_{\mathrm{canon}} = \phi_{\mathrm{local}}$ give $\eta_B \in \Lambda^2_{14}(\phi_{\mathrm{canon}})$, we have $\Pi_{\mathrm{old}}(\beta_{\mathrm{reg}}) = \beta_{\mathrm{reg}}$ to all orders at $R = 11/100$, canceling $-B_a\,\mathrm{pot}(q/R^4)$ in $\beta_{\mathrm{reg}}$ to all orders. Every $\varsigma \in G_{\mathrm{sym}}$ commutes with $\Gamma$, permutes the $16$ axes of each family via $(q, y) \mapsto (D_q q, D_y y + y_0)$ with diagonal sign matrices $D_q = \mathrm{diag}(\epsilon_{q,1}, \dots, \epsilon_{q,4})$ and $D_y$ satisfying $D_y^* dy^j = \epsilon_j dy^j$ and $D_q^T J_j D_q = \epsilon_j J_j$ ($\epsilon_1\epsilon_2\epsilon_3 = 1$), preserves $\phi_{\mathrm{rad}}$, $\phi_{\mathrm{old}}$, $\Pi_{\mathrm{old}}$, and $\eta_B$, and extends smoothly across every bolt in the blow-up charts of Proposition~\ref{prop:core-id} as $(\zeta_1, \zeta_2) \mapsto (\zeta_1, \epsilon_{q,1}\epsilon_{q,3}\zeta_2)$ ($\epsilon_3 = 1$) or $(\overline{\zeta}_1, \epsilon_{q,1}\epsilon_{q,3}\overline{\zeta}_2)$ ($\epsilon_3 = -1$), checked across all $24 = 3 \times 8$ family-and-sign pairs in \code{test\_topology\_\allowbreak and\_bolt\_exact.py}.
+\end{proof}
+
+\subsection{Metric-map derivatives and clean-room 602-cell MPFR-192 jet cover}
+
+In flat exterior charts on $\overline{\Omega} := \{R \ge 1/20\}$, let $|\cdot|_0$ denote the Euclidean exterior norm at $\phi_0 = \phi_{\mathrm{local}}$ (flat metric $g_0$), $D_{\mathrm{flat}}$ the flat coordinate derivative with ordered-index Frobenius norms $|D_{\mathrm{flat}}^m\phi|_0 = (\sum_{\alpha \in \{1,\dots,7\}^m} |\partial_\alpha\phi|_0^2)^{1/2}$ and $|D_{\mathrm{flat}}^m g|_{\mathrm{HS}} = (\sum_{\alpha \in \{1,\dots,7\}^m}\sum_{i,j=1}^7 (\partial_\alpha g_{ij})^2)^{1/2}$ (where $|h|_{\mathrm{HS}} = (\sum_{i,j} h_{ij}^2)^{1/2}$ on $\mathrm{Sym}^2(\R^7)$), $k_g := \max(\|g^{1/2}\|, \|g^{-1/2}\|)$ the metric length distortion, $|\Gamma_g|_{\mathrm{HS}} = (\sum_{i,j,k} (\Gamma^k_{ij})^2)^{1/2}$ the flat-chart Christoffel Hilbert--Schmidt (HS) norm, and $|\Rm|_{\mathrm{HS}} = (\sum_{a,b,c,d} R_{abcd}^2)^{1/2}$ the $g$-orthonormal four-index Riemann HS norm.
+
+\begin{proposition}[$G_2$ metric-map derivatives and exterior torsion conversion]
+\label{prop:metric-map}
+At $\phi_0 = \phi_{\mathrm{local}}$ on $\R^7$, let $F_{\mathrm{map}} \colon \gl_7 \to \Lambda^3(\R^7)$, $A \mapsto A \cdot \phi_0$, and $\mathrm{Sym}(A) = A + A^T$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $F_{\mathrm{map}} F_{\mathrm{map}}^T$ has exact spectrum $\{2^{\times 27}, 6^{\times 7}, 9^{\times 1}\}$; $F_{\mathrm{map}}^+ = F_{\mathrm{map}}^T(F_{\mathrm{map}} F_{\mathrm{map}}^T)^{-1}$ satisfies $\|F_{\mathrm{map}}^+\|_{2 \to \mathrm{HS}} = 1/\sqrt{2}$; and $D = \mathrm{Sym} \circ F_{\mathrm{map}}^+$ has $D^T D$ spectrum $\{0, 4/9, 2\}$ and squared norm $16/9$ on each diagonal metric row.
+\item The Fr\'echet derivative norms of $\phi \mapsto g(\phi) \in (\mathrm{Sym}^2(\R^7), |\cdot|_{\mathrm{HS}})$ at $\phi_0$ satisfy $L_1 \le \sqrt{2}$, $L_2 \le 5$, $L_3 \le 20\sqrt{2}$. Every $\phi = \phi_0 + \zeta$ with $|\zeta|_0 \le \varepsilon < 1/2$ is positive with length distortion $k_g \le (1 - 2\varepsilon)^{-1/3}$, and its flat-chart metric jets satisfy $|D_{\mathrm{flat}} g|_{\mathrm{HS}} \le \sqrt{2}\,k_g^5 |D_{\mathrm{flat}}\phi|_0$, $|D_{\mathrm{flat}}^2 g|_{\mathrm{HS}} \le \sqrt{2}\,k_g^5 |D_{\mathrm{flat}}^2\phi|_0 + 5\,k_g^8 |D_{\mathrm{flat}}\phi|_0^2$, $|\Gamma_g|_{\mathrm{HS}} \le k_g^2 |D_{\mathrm{flat}} g|_{\mathrm{HS}}$, and $|\Rm|_{\mathrm{HS}} \le \sqrt{3}\,k_g^4 |D_{\mathrm{flat}}^2 g|_{\mathrm{HS}} + 2 k_g^6 |\Gamma_g|_{\mathrm{HS}}^2$.
+\item On $\Lambda^2_{14}(\phi_0)$, $\langle e^i \wedge \beta, \phi_0\rangle = 0$ and $\sum_{i=1}^7 |e^i \wedge \beta|^2 = 5|\beta|^2$, yielding $|\tau|_g \le \sqrt{5}\,k_g^4 |D_{\mathrm{flat}}\phi|_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts (a) and (c) are proved in exact $\Q$ in \code{step01\_03\_exact/\allowbreak test\_steps\_1\_2\_3\_\allowbreak exact\_a300.py}. In part (b), $L_1 = \sqrt{2}$ follows from $\sigma(D^T D) = \{0, 4/9, 2\}$, $L_2 \le 5$ and $L_3 \le 20\sqrt{2}$ follow from differentiating $g(H^*\phi_0) = H^T H$ for $H \in GL^+(7)$ via $\|F_{\mathrm{map}}^+\| = 1/\sqrt{2}$ (transferring to $\phi = H^*\phi_0$ with factors $k_g^2 k_g^3 = k_g^5$ and $k_g^2 k_g^6 = k_g^8$), and integrating $k_g' \le \tfrac{2}{3}\varepsilon k_g^4$ along $\phi_t = \phi_0 + t\zeta$ gives $k_g \le (1 - 2\varepsilon)^{-1/3}$. Finally, $\sum_{i,j,l}(\partial_i g_{jl} + \partial_j g_{li} + \partial_l g_{ij})^2 \ge 0$ implies $\sum_{i,j,l}(\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})^2 \le 4|D_{\mathrm{flat}} g|_{\mathrm{HS}}^2$ and hence $|\Gamma_g|_{\mathrm{HS}} \le k_g^2 |D_{\mathrm{flat}} g|_{\mathrm{HS}}$, while in $R_{lijk} = \tfrac{1}{2}(\partial_j\partial_i g_{kl} - \partial_j\partial_l g_{ik} - \partial_k\partial_i g_{jl} + \partial_k\partial_l g_{ij}) + g_{mn}(\Gamma^m_{jl}\Gamma^n_{ik} - \Gamma^m_{kl}\Gamma^n_{ij})$ the four-term operator on $\mathrm{Sym}^2\R^7 \otimes \mathrm{Sym}^2\R^7$ has spectral norm $\sqrt{3}$ and the quadratic Christoffel commutator has $g$-HS norm $\le 2k_g^6|\Gamma_g|_{\mathrm{HS}}^2$.
+\end{proof}
+
+\begin{certificate}[Clean-room 602-cell MPFR-192 physical jet cover at $a = 1/300$]
+\label{cert:step2}
+Direct evaluation in outward-rounded 192-bit C11/MPFR interval arithmetic (\code{step02\_jets/\allowbreak cert\_step02\_\allowbreak jets\_a300.c}, executed from scratch in $\approx 11\,\mathrm{s}$) over $602$ contiguous closed radial cells recorded on $[1/20, 8]$ ($600$ collar cells of width $1/10000$ partitioning $[1/20, 11/100]$, the outer-tube cell $[11/100, 3/25]$, and the far-exterior cell $[3/25, 8]$ whose formal upper sentinel $8$ covers the physical far region $[3/25, 1/2]$ by splitting $[3/25, 1/8] \cup [1/8, 1/2]$ and subharmonicity of $|D_{\mathrm{flat}}^m E_{\mathrm{dip}}|$) certifies strict positivity of $\phi_a$ on $\overline{\Omega} = \{R \ge 1/20\}$ ($\sup_{\overline{\Omega}} |\phi_a - \phi_0|_0 \le 0.000019871771 \ll 1/2$) and the global exterior physical caps (\code{data/\allowbreak step02\_\allowbreak jets\_a300.dat}):
+\begin{equation}
+\label{eq:step2-caps}
+\begin{aligned}
+k_g &\le \frac{125001656024743}{125000000000000} = 1.000013248197944,\\
+|\Gamma_g|_{\mathrm{HS}} &\le \frac{69110824729}{25000000000000} = 0.002764432989160,\\
+|\Rm|_{\mathrm{HS}} &\le \frac{339577368359247}{250000000000000} = 1.358309473436988,\\
+|\tau|_g^2 &\le \frac{899253361}{10^{18}} = 0.000000000899253361.
+\end{aligned}
+\end{equation}
+On the exact cores $C = \{1/300 \le R \le 1/20\}$, $\tau \equiv 0$ and $g = g_{\EH, 1/300} \oplus g_{T^3}$. On the far region $R \ge 3/25$, $|\phi_a - \phi_{\mathrm{canon}}|_0 \le \delta_f := \frac{516903937799}{5 \cdot 10^{17}}$ and $k_g \le k_f := \frac{1000000689206201}{10^{15}}$, satisfying $k_f^3(1 - 2\delta_f) \ge 1$ in exact $\Q$ (\code{G2Proof.Witness.k\_far\_positivity}). The Ewald regular part $E_{\mathrm{reg}}$ is bounded via exact Jacobi four-square lattice sums and geometric tail enclosures (\code{step02\_jets/ewald\_bounds.h}), order-4 interval Taylor-jet arithmetic (\code{common/mpfr\_jet4.h}), and sharp $U(2)$-equivariant collar torsion evaluation (\code{step02\_jets/sharp\_torsion.h}).
+\end{certificate}
+
+\section{The gauge-fixed weak operator and global \texorpdfstring{$L^2$}{L2}-coercivity}
+\label{sec:coercivity}
+
+\begin{proposition}[Symmetric physical bilinear form]
+\label{prop:weak-form}
+For $u, v \in C^\infty(M, E)$ where $E = \Lambda^2_{14}(\phi_a)$ and $Bz = *(\phi_a \wedge z)$, we have $\delta u = B du$, $\langle\phi_a, du\rangle_g = \langle\tau, u\rangle_g$, and the linearized operator $\Lcal u = P_{14} * d[D\Theta_{\phi_a}(du) - \tfrac{3}{2}(\delta u)\wedge\phi_a]$ satisfies $(\Lcal u, v)_g = Q(u, v)$ as in \eqref{eq:weak-form}, with $\Lcal u = P_{14}\Delta_g u - \tfrac{1}{3}\langle\tau, u\rangle_g\tau$, where $\Delta_g = d\delta + \delta d$ is the Hodge Laplacian.
+\end{proposition}
+
+\begin{proof}
+Follows from $*u = -\phi_a \wedge u$, $u \wedge *\phi_a = 0$, $d\phi_a = 0$, $d(*\phi_a) = \tau \wedge \phi_a$, and the exact $35\times 35$ matrix identity $-*D\Theta_{\phi_a} + \tfrac{3}{2}B^*B = I_{35} + B^*B - \tfrac{1}{3}\phi_a \otimes \phi_a$ proved in \code{step01\_03\_exact/\allowbreak test\_steps\_1\_2\_3\_\allowbreak exact\_a300.py}.
+\end{proof}
+
+\begin{theorem}[Global $L^2$-coercivity at $a = 1/300$]
+\label{thm:coercivity}
+Every $G_{\mathrm{sym}}$-invariant section $u \in H^1_{\mathrm{inv}}(M, E)$ satisfies, with coercivity constant $\lambda := 153/2 = 76.5$,
+\begin{equation}
+\label{eq:coercivity}
+Q(u, u) \;\ge\; \frac{153}{2}\,\|u\|_{L^2(g)}^2 \;=\; 76.5\,\|u\|_{L^2(g)}^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Splitting the Weitzenb\"ock--Bochner identity (with two-form curvature operator $\Rcal_2$) over $C = \{1/300 \le R \le b = 1/20\}$ (where $\tau \equiv 0$) and $\Omega = M \setminus C$ with free outer trace at $R = b$:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Exact cores $C$:} Decomposing by torus momentum $k \in 4\pi\Z^3$, spin kind $k_{\mathrm{spin}} \in \{0, 1, 2\}$, and $SU(2)$ quantum numbers $(j, m)$ with angular-spin potential matrix $V(f)$ ($f = \sqrt{F}$), high-$j$ blocks satisfy $V/R^2 \ge 2/b^2 = 800$, and all $3 + 16 + 44 = 63$ Sylvester leading minors of $f^2(V(f) - 2I)$ on the remaining ordinary blocks are proved strictly positive on $f \in (0, 1)$ by exact rational Sturm sequences (zero computer algebra system (CAS) imports, \code{step01\_03\_exact/\allowbreak step03\_sturm\_hardy\_\allowbreak exact\_a300.py}). On the exceptional channels $(k_{\mathrm{spin}}, j, m) = (0,0,0)$, $(2,0,0)$, and the coupled symmetric pair of $(2,1,0)$, $G_{\mathrm{sym}}$-stabilizer characters exclude $k = 0$ across all three families, enforcing $|k|^2 \ge 16\pi^2$, while the radial Hardy supersolutions $v_{\mathrm{H}}(R) = R^{-4} + 2R^2/b^6$ and $U_{\mathrm{H}} = (1 + x_{\EH} + \gamma_{\mathrm{H}} R^2,\, \sqrt{2F}(1 + \gamma_{\mathrm{H}} R^2))$ ($x_{\EH} = a^4/R^4$, $\gamma_{\mathrm{H}} = 2a^4/b^6$) lose at most $48 a^4 / b^6 = 48 (1/300)^4 / (1/20)^6 = 256 / 675$ (proved in \code{step03\_sturm\_hardy\_exact\_a300.py} and enclosed in 192-bit MPFR in \code{step01\_03\_mpfr/\allowbreak cert\_step01\_03\_a300.c}):
+\begin{equation}
+\label{eq:core-floor}
+\begin{aligned}
+\int_C \Bigl(|\nabla^g u|_g^2 + \langle\Rcal_2 u, u\rangle_g\Bigr)\,d\mu_g
+&\;\ge\; \left(16\pi^2 - \frac{256}{675}\right)\|u\|_{L^2(C)}^2\\
+&\;\ge\; 157.534411158170478\,\|u\|_{L^2(C)}^2.
+\end{aligned}
+\end{equation}
+\item \emph{Exterior $\Omega$:} Mode-wise harmonic extension across the $48$ disjoint shells $[1/20, 3/25]$ ($2\log(12/5) > 1$) onto $T^7$ gives $\|\nabla_0 u\|_{L^2(\Omega,g_0)} \ge (4\pi/\sqrt{2})\|u\|_{L^2(\Omega,g_0)}$ since $G_{\mathrm{sym}}$-invariance removes zero torus frequency $k_{\mathrm{full}} = 0$ and restricts nonzero frequencies to $4\pi\Z^7$. Converting from $g_0$ to $g$ via \eqref{eq:step2-caps} (using $|\nabla^g u - \nabla_0 u|_0 \le 2\sqrt{7}\,|\Gamma_g|_{\mathrm{HS}}|u|_0$, metric-volume factor $k_g^{-13}/k_g^{11} = k_g^{-24}$, and the exact two-form Weitzenb\"ock constant $|\langle\Rcal_2 u, u\rangle_g| \le \sqrt{5/2}\,|\Rm|_{\mathrm{HS}}|u|_g^2$) in 192-bit MPFR (\code{step01\_03\_mpfr/\allowbreak cert\_step01\_03\_a300.c}) yields
+\begin{equation}
+\label{eq:ext-floor}
+\begin{aligned}
+\int_\Omega \Bigl(|\nabla^g u|_g^2 + \langle\Rcal_2 u, u\rangle_g - \tfrac{1}{3}|\langle\tau, u\rangle_g|^2\Bigr)\,d\mu_g
+&\;\ge\; 76.524393163501047\,\|u\|_{L^2(\Omega)}^2\\
+&\;>\; 76.5\,\|u\|_{L^2(\Omega)}^2.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+Combining \eqref{eq:core-floor} and \eqref{eq:ext-floor} proves \eqref{eq:coercivity}.
+\end{proof}
+
+\begin{corollary}[Lax--Milgram realization and certified $H^1 / L^2 / L^1$ bounds]
+\label{cor:energy}
+By Lax--Milgram on $H^1_{\mathrm{inv}}(M, E)$, $Ac$ and $T\omega$ exist uniquely for all $c \in L^\infty_{\mathrm{inv}}(M, E)$ and $\omega \in L^\infty_{\mathrm{inv}}(M, \Lambda^3)$. Let $F_{\mathrm{cell}} \subset M$ be one of the $16$ embedded congruent lifted half-period cells tiling $M$ under $G_{\mathrm{sym}}/\Gamma$ (with volume $V_{\mathrm{cell}} = \tfrac{1}{16}\Vol_g(M) \le \frac{3906612269811}{5 \cdot 10^{14}} = 0.007813224539622$, bounded uniformly by $k_g^7/128$ via \eqref{eq:step2-caps}, while $V_{\mathrm{quot}} := \Vol_g(M) \le \frac{125001142836883}{10^{15}} = 0.125001142836883$; \code{data/\allowbreak step01\_03\_summary\_a300.json}), and let $Q_{F_{\mathrm{cell}}}$ denote the bilinear form \eqref{eq:weak-form} restricted to $F_{\mathrm{cell}}$:
+\begin{enumerate}[label=(\alph*)]
+\item For $\|\omega\|_{\infty,g} \le 1$, $u = T\omega$ satisfies on $F_{\mathrm{cell}}$: $\sqrt{Q_{F_{\mathrm{cell}}}(u,u)} \le 0.088392446168504$, $\|u\|_{L^2(F_{\mathrm{cell}})} \allowbreak\le 0.010106119636790$, $\|du\|_{L^2(F_{\mathrm{cell}})} \allowbreak\le 0.088392446168677$, and $\|\nabla^g u\|_{L^2(\Omega \cap F_{\mathrm{cell}})} \allowbreak\le 0.089624631225290$.
+\item For $\|c\|_{\infty,g} \le 1$, $u = Ac$ satisfies on $M$: $\sqrt{Q(u,u)} \le 0.040422788958072$, $\|u\|_{L^2(M)} \le 0.004621634075883$, and $\|u\|_{L^1(M)} \le 0.001634001867149$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Because $Q$ is symmetric, bounded, and $\lambda$-coercive on $H^1_{\mathrm{inv}}(M, E)$ by Theorem~\ref{thm:coercivity}, Lax--Milgram yields unique $Ac$ and $T\omega$. Testing $Q(u, u) = -(\omega, du)_g$ or $(c, u)_g$ by Cauchy--Schwarz and $G_{\mathrm{sym}}$-symmetry across the $16$ congruent cells (with $\Vol_g(M)$ and the exterior Weitzenb\"ock comparison enclosed from \eqref{eq:step2-caps} in 192-bit MPFR in \code{step01\_03\_mpfr/\allowbreak cert\_step01\_03\_a300.c}) gives all seven bounds.
+\end{proof}
+
+\section{The four continuum bounds of the fixed-point map}
+\label{sec:inputs}
+
+\subsection{Globally smooth zero trial \texorpdfstring{$\ut \equiv 0$}{u\_tilde = 0}, defect \texorpdfstring{$D_0$}{D\_0}, and \texorpdfstring{$W = 0$}{W = 0} (Step~4)}
+\label{sec:step4}
+
+We choose the globally smooth zero trial section $\ut \equiv 0 \in C^\infty_{\mathrm{inv}}(M, E)$. Because $\ut$ vanishes identically on $M$, $\Lcal\ut \equiv 0$ pointwise everywhere with zero distributional interface measure, $W := N_s(d\ut) = 0$, and the trial defect reduces directly to the physical background torsion supremum $\|\tau - \Lcal\ut\|_{\infty,g} = \|\tau\|_{\infty,g}$.
+
+\begin{certificate}[Zero-trial torsion defect $D_0$ at $a = 1/300$]
+\label{cert:step4}
+Outward-rounded 192-bit C11/MPFR evaluation across all $602$ exterior cells together with $\tau \equiv 0$ on the exact cores (\code{step04\_trial/\allowbreak cert\_step04\_trial\_a300.c}, with exact spherical and linearized cutoff torsion identities verified in \code{step04\_trial/\allowbreak test\_step04\_identities\_\allowbreak exact.py}) certifies across the four global strata partitioning $M$ (Table~\ref{tab:step4-strata}):
+\begin{equation}
+\label{eq:step4-bounds}
+W \;=\; 0, \qquad
+\|\tau - \Lcal\ut\|_{\infty,g} \;=\; \|\tau\|_{\infty,g} \;\le\; D_0 := \frac{3748444179309}{125000000000000000} < \frac{3}{100000}.
+\end{equation}
+\end{certificate}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Complete four-stratum global partition of $M$ for the zero-trial torsion defect $\|\tau\|_{\infty,g} \le D_0$ at $a = 1/300$ (\code{data/step04\_trial\_a300.dat}).}
+\label{tab:step4-strata}
+\begin{tabular}{@{}rllrr@{}}
+\toprule
+\# & Stratum & Physical radial domain $R$ & Exact rational upper bound & Decimal ceiling \\
+\midrule
+1 & Exact EH cores & $[1/300,\; 1/20]$ & $0 / 1$ & $0.000000000000000$ \\
+2 & Transition collar (600 cells) & $[1/20,\; 11/100]$ & $3748444179309 / 125000000000000000$ & $0.000029987553435$ \\
+3 & Outer tube & $[11/100,\; 3/25]$ & $178776953 / 500000000000000000$ & $0.000000000357554$ \\
+4 & Far exterior & $[3/25,\; 1/2]$ & $309348549 / 1000000000000000000$ & $0.000000000309349$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Plain inverse estimate \texorpdfstring{$N_s(dAc) \le K \|c\|_{\infty, g}$}{N\_s(dAc) <= K ||c||} (Step~5)}
+\label{sec:step5}
+
+For $\|c\|_{\infty,g} \le 1$, put $u = Ac$ and $Y = du$, and write $[Y]_{1/2,s} := \allowbreak\sup_{\substack{0 < d_g(x,y) \le s \\ \gamma \text{ minimizing}}} \allowbreak\sqrt{s/d_g(x,y)}\,\allowbreak|Y(y) - \Pcal_\gamma Y(x)|_g$ for the H\"older seminorm in \eqref{eq:ns-norm}. By elliptic $W^{2,15}$ regularity and Morrey's embedding $W^{2,15} \hookrightarrow C^{1,8/15} \subset C^{1,1/2}$, we have $u \in C^{1,1/2}(M, E)$ and $Y = du \in C^{0,1/2}(M, \Lambda^3)$. Setting $K_\infty = \frac{4968016734309}{500000000000}$ and $K_{1/2} = \frac{393062381421}{125000000000}$, the self-consistent scaling-box test applies the regional comparisons below to $(u/\Lambda_{\mathrm{box}},\allowbreak c/\Lambda_{\mathrm{box}})$ where $\Lambda_{\mathrm{box}} = \max(1,\allowbreak \sup_M |Y|_g / K_\infty,\allowbreak [Y]_{1/2,s} / K_{1/2})$; strict inequalities $< K_\infty$ and $< K_{1/2}$ across every region force $\Lambda_{\mathrm{box}} = 1$.
+
+\begin{certificate}[Zero-receipt plain inverse bound $K$ at $a = 1/300$, $s = 1/12000$]
+\label{cert:step5}
+For each lifted axis, let $R_{\mathrm{home}}$ denote the normal radius to that axis (Eguchi--Hanson radius $R \in [a, 1/20]$ on its resolved core, flat-torus normal distance modulo $\Z^7$ outside), $R_{\mathrm{other}}$ the minimum flat-torus normal distance modulo $\Z^7$ to any other lifted axis, and $R_{\mathrm{global}} = \min(R_{\mathrm{home}}, R_{\mathrm{other}})$. By Proposition~\ref{prop:atlas}, distinct lifted axes have flat-torus separation $\ge 1/4$, so on every home cylinder $\{R_{\mathrm{home}} \le 1/8\}$ (including its outer face $r_b = 1/8$) every other axis satisfies $R_{\mathrm{other}} \ge 1/4 - R_{\mathrm{home}} \ge 1/8 \ge R_{\mathrm{home}}$ and hence $R_{\mathrm{global}} = R_{\mathrm{home}}$ identically. The modular 192-bit C11/MPFR certifier \code{step05\_plain/\allowbreak cert\_step05\_\allowbreak plain\_a300.c} (with exact Weitzenb\"ock, $71$ positive-angular Sturm, and Bernstein identities verified in \code{step01\_03\_exact/\allowbreak step03\_\allowbreak sturm\_\allowbreak hardy\_\allowbreak exact\_a300.py} and \code{step05\_plain/\allowbreak test\_step05\_\allowbreak exact.py}, and \code{archived\_\allowbreak receipts\_\allowbreak used = 0}) couples an exact flat-torus Green representation on $T^7_{1/2} = (\R/\tfrac{1}{2}\Z)^7$ for $\{R_{\mathrm{global}} \ge 1/8\}$ (radial cutoff ramp on $[3/100, 9/200]$, heat split $t_{\mathrm{split}} = 1/250$, near ball $B_{1/20}(x_*)$, padded Poisson gradient at radius $r_{\mathrm{P}} = 1/75$) with the $[1/100, 1/8]$ radial Kato annulus barriers to close the primitive and scalar barriers ($A_{1/8} \le 2.266381$, $Q_0 \le 0.000073569$, $Q_1 \le 4.119811$), bounds the bolt-region outer face trace $T_{\mathrm{face}} \le \frac{547339503623269}{1000000000000000} = 0.547339503623269$ at $R = 1/25$, certifies all $97$ radial bolt cells (worst cell~$2$: $9.936033467718095 < K_\infty$), the radial annulus majorant ($9.597110462603568 < K_\infty$), the dualized weak-flux exterior majorant ($7.135430109811795 < K_\infty$), and both core and noncore transported-pair bounds ($3.144499050683868 < K_{1/2}$ and $0.590279745902467 < K_{1/2}$; \code{G2Proof.\allowbreak Witness.\allowbreak step5\_\allowbreak scaling\_\allowbreak box\_\allowbreak strict}), proving for all $c \in L^\infty_{\mathrm{inv}}(M, E)$:
+\begin{equation}
+\label{eq:plain-inverse}
+\begin{aligned}
+N_{1/12000}(dAc) &\;\le\; K\,\|c\|_{\infty,g},\\
+K \;=\; K_\infty + K_{1/2} &\;=\; \frac{6540266259993}{500000000000} \;=\; 13.080532519986.
+\end{aligned}
+\end{equation}
+\end{certificate}
+
+\subsection{Differentiated inverse estimate \texorpdfstring{$N_s(dT\omega) \le \kappa N_s(\omega)$}{N\_s(dT omega) <= kappa N\_s(omega)} (Steps~6--14)}
+\label{sec:steps6-14}
+
+For $\omega \in C^{0,1/2}_{\mathrm{inv}}(M, \Lambda^3)$, the weak solution $u = T\omega \in H^1_{\mathrm{inv}}(M, E)$ solves a smooth-coefficient strongly elliptic divergence-form system with right-hand side $\omega \in C^{0,1/2}$, so interior Schauder regularity \cite[Ch.~5]{GiaquintaMartinazzi2012} yields $T\omega \in C^{1,1/2}_{\mathrm{inv}}(M, E)$ and hence $dT\omega \in C^{0,1/2}_{\mathrm{inv}}(M, \Lambda^3)$. Write $N_s(\omega) = P + H_\omega$ ($P = \|\omega\|_{\infty,g}$) and split $\omega = \tfrac{f}{\sqrt{7}}\phi_a + \omega_\perp$ orthogonally ($\langle\omega_\perp, \phi_a\rangle_g = 0$). By Proposition~\ref{prop:weak-form}, $-(\omega, dv)_g = -(\tfrac{f}{\sqrt{7}}\tau, v)_g - (\omega_\perp, dv)_g$, so the singlet is absorbed by the plain inverse \eqref{eq:plain-inverse} at cost $\le \mathrm{SINGLET\_COST\_Q} = \frac{148257761891}{10^{15}} = 0.000148257761891$ per unit $P$, while parallel-transport projection of $\phi_a/\sqrt{7}$ across chords $\le s$ is paid inside $\mathrm{GLOBAL\_LOCAL\_BASE\_Q}$ before forming $\mathrm{GLOBAL\_LOCAL\_ID\_Q}$. For $\omega \not\equiv 0$, normalize henceforth to $P = 1$ and set $u = T\omega_\perp$.
+
+\paragraph{Injectivity radius and local driven normal ball (Step~6).}
+At $a = 1/300$, sectional curvature on the exact cores is at most $4a^4/R^6 \le 4/a^2 = 360{,}000 = 600^2$, while $|\Rm|_{\mathrm{HS}} < 1.36$ on $\Omega$ by \eqref{eq:step2-caps}, so no conjugate point occurs before $\pi/600 > 0.00523$. Any closed geodesic of length $< 0.02$ meeting $\{R < 1/25\}$ must stay inside one core (crossing $[1/25, 1/20]$ twice costs length $\ge 0.02$) and hence has length $\ge \min(1, \pi a) = \pi/300 > 0.01047$ by convexity of $R^2$, while closed geodesics in $\{R \ge 1/25\}$ (where deck displacements have Euclidean length $\ge \min(1/2, 2/25) = 0.08$, $|\Gamma_g|_{\mathrm{HS}} \le 23(a/R)^4/R < 0.028$ on $[1/25, 1/20]$, and $|\Gamma_g|_{\mathrm{HS}} < 0.00277$ on $\Omega$) cannot close below length $0.004$; hence $r_{\mathrm{inj}}(M, g) \ge 1/600 > 0.00166 \gg s = 1/12000$ by Klingenberg's lemma. Exact rational verification of the $G_2$ Calder\'on--Zygmund contact matrix $T_0(T_0 - I)(T_0 - \tfrac{7}{3}I) = 0$, dyadic $LDL^T$ flat pair constant $G_{\mathrm{flat}} \le \frac{1043397}{100000}$, and driven-ball staircase (\code{step06\_09\_core\_model/\allowbreak test\_step06\_exact\_a300.py}) certifies global local-plus-singlet prefix $\mathrm{GLOBAL\_LOCAL\_ID\_Q} = \frac{135232604349}{100000000000} = 1.352326043490$, H\"older column $\frac{392557350901}{10^{10}} = 39.2557350901$, and core local differences $\frac{260469382567}{125000000000}$ (point) and $\frac{1478552364491}{250000000000}$ (pair).
+
+\paragraph{Clean-room core model $du_X$ on $\EH_1 \times T^3_{150}$ (Steps~7--9).}
+In bolt-scale units $\rho = R/a$ ($a = 1$), the core model is $\EH_1 \times T^3_{150}$ with clipped source support $U_{\mathrm{src}} = \{1 \le \rho \le 180\} \times T^3_{150}$ ($R \le 3/5$), model solution $u_X$ driven by the clipped source on $U_{\mathrm{src}}$, and local ball radius $b_{\mathrm{mod}} = \tfrac{3}{2}(s/a) = 3/80$. For core chords ($r_- := \min(R(x), R(y)) < 498/10000$), both endpoints satisfy $R \le 498/10000 + \tfrac{1001}{1000}\cdot\tfrac{1}{12000} < 499/10000 < 1/20$ (\code{G2Proof.\allowbreak Witness.\allowbreak four\_zone\_radial\_cover}). Rather than loading archived face tables or binary64 \code{.npz} snapshots, \code{step06\_09\_core\_model/\allowbreak cert\_step07\_09\_\allowbreak model\_a300.c} solves the 1D radial Chebyshev contour resolvents during execution across all seven nominal poles $\hat{\rho}_i \in \{102/100,\allowbreak 11/10,\allowbreak 3/2,\allowbreak 3,\allowbreak 5,\allowbreak 25/2,\allowbreak 29\}$ ($i = 0, \dots, 6$, at exact dyadic rational nodes $s_{p,i} \in \Q$ approximating $\sqrt{\hat{\rho}_i^2 - 1}$ converted without rounding to MPFR-192, with exact $\rho_i = \sqrt{s_{p,i}^2 + 1}$ and $\rho_6 > 28.999$) and spin kinds $\{2, 0, 1\}$, and certifies in outward-rounded 192-bit MPFR every differential residual, element jump, 48-point Gauss--Legendre Bernstein-ellipse remainder, spin tail, time-shift integral, and spatial cutoff at time cut $t_c$ (splitting short- and late-time heat integrals) to obtain each combined pole face bound $N(\rho_i, t_c)$ (denoted $N_{\mathrm{pole}}$ in Table~\ref{tab:poles-a300}). Combining with exact $\EH_1$ Cartan curvature parametrix bounds (\code{step06\_09\_core\_model/\allowbreak test\_step08\_\allowbreak parametrix\_exact\_a300.py}), exact GMP integer Bernstein polynomial heat growth supersolutions, $240$-box-per-interval ($1{,}680$-box total) hypergeometric Green continuum comparison across $\rho \in [1, \rho_6]$, and 192-bit MPFR $LDL^T$ + Duhamel pair certification yields $X_{\mathrm{model,core}} \le 145.1406314528$, $\mathrm{PAIR}_{\mathrm{model,core}} \le 38.4358297554$, $\beta_{b,\mathrm{pt}} \le 0.1025501018$, and $\beta_{b,\mathrm{pr}} \le 0.2051002035$.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Clean-room 192-bit MPFR pole face bounds $N(\rho_i, t_c)$ on $\EH_1 \times T^3_{150}$ ($\rho_{\max} = 180$, zero \code{.npz} blobs; \code{data/step07\_09\_summary\_a300.json}).}
+\label{tab:poles-a300}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+Idx & Nominal pole $\hat{\rho}_i$ & Cut $t_c$ & Kind $2$ row & Kind $0$ row & Kind $1$ row & Combined $N_{\mathrm{pole}}$ ceiling \\
+\midrule
+$0$ & $102/100$  & $1/50$  & $110.2510722787$ & $27.6692293213$ & $13.1508844773$ & $114.4282786394$ \\
+$1$ & $110/100$  & $1/50$  & $89.7194995162$  & $29.6290369504$ & $15.8081595384$ & $95.7985716597$ \\
+$2$ & $150/100$  & $1/50$  & $51.6234798772$  & $37.6443061640$ & $25.6010674917$ & $68.8294422315$ \\
+$3$ & $300/100$  & $9/50$  & $25.0367788058$  & $25.5544812652$ & $16.9008066040$ & $39.5665144986$ \\
+$4$ & $500/100$  & $1/2$   & $22.3402604354$  & $23.3493532860$ & $16.6123532738$ & $36.3352420728$ \\
+$5$ & $1250/100$ & $31/10$ & $18.7606194832$  & $19.5813394731$ & $16.0848288224$ & $31.5295324608$ \\
+$6$ & $2900/100$ & $25/2$  & $18.1894766156$  & $18.9251970534$ & $17.6887706643$ & $31.6530053972$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Undifferentiated field bounds, compact-to-model discrepancy, and zero-padding noncore bounds (Steps~10--12).}
+In \code{step10\_14\_kappa/\allowbreak cert\_step10\_14\_kappa\_a300.c} (using exact rational radial flattening, $22$ Peter--Weyl Kind-2 block positivity proofs, and Bochner commutator constant $\Omega_0 = 171/10$ from \code{step10\_14\_kappa/\allowbreak test\_step10\_\allowbreak exact\_a300.py}):
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Step~11 field envelopes:} Outward-rounded 192-bit/256-bit/640-bit Bessel $I_\nu, K_\nu$, proved Nicholson bounds for $z(J_\nu^2 + Y_\nu^2)$, Voronoi-cube periodic lattice sums, and cancellation-free relative-to-EH collar evaluation on $[1/20, 3/20]$ close the fixed-point envelopes $|u|_g \le 0.8242835095$ ($R \ge 1/10$), $|u|_g \le 1.1198005913$ ($R \ge 1/20$), annulus cap $\le 1.1258518281$ at $R = 1/20$, $|u|_g \le 1.1774044162$ ($R \ge 1/25$), orbit root-mean-square (RMS) $\le 1.3748732333$ at $R = 3a = 1/100$ and $\le 2.0555110541$ on $[2a, 1/20]$, and model-field envelopes $A_{1,X} \le 0.8296749724$, $A_X \le 1.1243136196$, $B_X \le 2.0478265929$.
+\item \emph{Step~10 compact-to-model discrepancy $y_{\mathrm{disc}} := u - u_X$:} Using cutoff collar corrector $y_\chi$ with energy $\mathcal{E}(y_\chi)^{1/2} \le 0.0000559228$, Green spheres at $R \in \{9/100, 1/10\}$, exact integer-grouped $(0,0)$ Bessel channel energies $\mathcal{E}_{00}(dy_{\mathrm{disc}}) \le 2.3013937476$ and $\mathcal{E}_{00}(dy_\chi) \le 0.7771077221$, Wigner/Kato core transfer from $R = 3a = 1/100$, and parabolic Bernstein heat gradient at heat time $t_{\mathrm{heat}} = 1/50$, 192-bit MPFR certifies $\mathrm{PRICE\_CORE} \le 30.4903045873$ on $[1/300, 498/10000]$ and $\mathrm{PAIR\_EXT\_CORE} \le 5.8300922859$ on $[1/300, 499/10000]$.
+\item \emph{Step~12 noncore 7D enclosures:} Closed-form normal-ball harmonic-replacement staircases in 192-bit MPFR certify all six Low, Adjacent, and Far point and transported-pair bounds directly from the Step~2 and Step~11 envelopes with zero noncore receipt allowance ($R_9 = 0$; Table~\ref{tab:four-zones}).
+\end{enumerate}
+
+\begin{certificate}[Four-zone assembly and differentiated inverse bound $\kappa$ at $a = 1/300$ (Steps~13--14)]
+\label{cert:step14}
+Combining the Step~13 four-summand core totals (zero padding rows, Table~\ref{tab:core-summands}) and four-zone point and pair suprema across $[1/300, 1/2]$ (Table~\ref{tab:four-zones}) with Step~14 exact-$\Q$ global assembly yields point maximum $\kappa_P = \frac{17509702679063}{62500000000}$ and pair maximum $\kappa_H = \frac{25192615851277}{500000000000}$ (both per unit $P = \|\omega\|_{\infty,g}$). Including the Step~6 prefix $\mathrm{GLOBAL\_LOCAL\_ID\_Q}$ and H\"older column $39.2557350901$ (\code{G2Proof.Witness.kappa\_assembly\_exact}), every $\omega \in C^{0,1/2}_{\mathrm{inv}}(M, \Lambda^3)$ satisfies
+\begin{equation}
+\label{eq:diff-inverse}
+\begin{aligned}
+N_{1/12000}(dT\omega) &\;\le\; \kappa\,N_{1/12000}(\omega),\\
+\kappa \;=\; \frac{82973200152763}{250000000000} &\;=\; \max\bigl(\mathrm{GLOBAL\_LOCAL\_ID\_Q} + \kappa_P + \kappa_H,\; 39.2557350901\bigr)\\
+&\;=\; 331.892800611052.
+\end{aligned}
+\end{equation}
+\end{certificate}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Exact four-summand core point and pair decomposition at $a = 1/300$, $s = 1/12000$ ($R_9 = 0$, zero archived padding rows; \code{data/step06\_14\_summary\_a300.json}).}
+\label{tab:core-summands}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{9.4cm}rr@{}}
+\toprule
+Core contribution ($R \in [1/300, 498/10000]$) & Point upper (per $P$) & Pair upper (per $P$) \\
+\midrule
+Model source functional $M_b^{dV}$ ($X_{\mathrm{model,core}}, \mathrm{PAIR}_{\mathrm{model,core}}$; Steps~7--9) & $145.140631452793$ & $38.435829755310$ \\
+Compact-to-model discrepancy $dy_{\mathrm{disc}}$ ($\mathrm{PRICE\_CORE}, \mathrm{PAIR\_EXT\_CORE}$; Step~10) & $30.490304587291$ & $5.830092285854$ \\
+Local driven-ball vs.\ model-ball difference (Step~6) & $2.083755060536$ & $5.914209457964$ \\
+Interior ball charge $\beta_b^{dV}$ ($\beta_{b,\mathrm{pt}}, \beta_{b,\mathrm{pr}}$, $b_{\mathrm{mod}} = 3/80$; Step~9) & $0.102550101713$ & $0.205100203426$ \\
+\midrule
+\textbf{Exact Core total} (\code{core\_pt\_exact\_4sum}, \code{core\_pr\_exact\_4sum}) & $\mathbf{177.817241202333}$ & $\mathbf{50.385231702554}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Four-zone point and transported-pair bounds per unit $\|\omega\|_{\infty,g}$ at $a = 1/300$, $s = 1/12000$ (\code{data/step06\_14\_kappa\_a300.dat}).}
+\label{tab:four-zones}
+\begin{tabular}{@{}llrlr@{}}
+\toprule
+Zone & Point domain $R$ & Point upper & Chord domain $r_-$ & Pair upper \\
+\midrule
+Core     & $[1/300,\; 498/10000]$       & $177.817241202333$ & $[1/300,\; 498/10000)$       & $\mathbf{50.385231702554}$ \\
+Low      & $[498/10000,\; 999/10000]$   & $\mathbf{280.155242865008}$ & $[498/10000,\; 999/10000)$   & $25.673599170945$ \\
+Adjacent & $[999/10000,\; 144003/10^6]$ & $127.581862930204$ & $[999/10000,\; 120002/10^6)$ & $16.936564967591$ \\
+Far      & $[18/125,\; 1/2]$            & $84.915190825256$  & $[120002/10^6,\; 1/2]$       & $16.469051978211$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nonlinear Taylor bounds for \texorpdfstring{$\Psi(w)$}{Psi(w)} (Step~1)}
+\label{sec:step1}
+
+\begin{proposition}[Nonlinear Taylor and Lipschitz estimates at $a = 1/300$, $s = 1/12000$]
+\label{prop:nonlinear}
+Let $\Pi_1, \Pi_7, \Pi_{27}$ denote the orthogonal projections onto the irreducible $G_2$ summands $\Lambda^3_1 \oplus \Lambda^3_7 \oplus \Lambda^3_{27}$ at $\phi_0$. The $35\times 35$ Taylor Gram matrices of $\Theta(\phi) = *_\phi\phi$ satisfy $G^{(2)} = \tfrac{46}{81}\Pi_1 + \tfrac{35}{9}\Pi_7 + \tfrac{107}{9}\Pi_{27}$ and $G^{(3)} = \tfrac{16144}{729}\Pi_1 + \tfrac{1306}{27}\Pi_7 + \tfrac{4618}{27}\Pi_{27}$, giving $|D^2\Theta_{\phi_0}| \le \sqrt{107/9} < c_{\mathrm{nl}} := \frac{3448027}{10^6}$ and, by $GL^+(7)$-naturality $k_g^{13} \le (50/49)^{13/3}$ on $|w|_g \le 1/100$,
+\[
+\sup_{|w|_g \le 1/100} |D^3\Theta_{\phi_a + w}|_g \;\le\; \sqrt{\frac{4618}{27}}\left(\frac{50}{49}\right)^{13/3} \;<\; H_3 := 15
+\]
+(since $(4618/27)^3(50/49)^{26} < 15^6$ in exact $\Q$; \code{G2Proof.Witness.gl7\_k13\_lt\_H3}). Along any unit-speed geodesic $\gamma$, \eqref{eq:step2-caps} gives $|\nabla^g_{\dot{\gamma}}\phi_a|_g = |\iota_{\dot{\gamma}}\tau|_g \le |\tau|_g \le \beta := \frac{5997510687}{200000000000000}$ ($\beta^2 \ge 899253361 / 10^{18}$). With $s = 1/12000$, $a_0 := c_{\mathrm{nl}} + s H_3 \beta = \frac{551684325997510687}{160000000000000000}$, and $b_0 := \tfrac{5}{8}H_3 = \frac{75}{8}$, whenever $r > 0$ obeys $r + s\beta \le 1/100$, every $w, w_1, w_2$ in the closed $N_s$-ball of radius $r$ satisfies
+\begin{equation}
+\label{eq:nonlinear-bounds}
+N_s(*\Psi(w)) \;\le\; \tfrac{1}{2}(a_0 + b_0 r) r^2, \qquad
+N_s\bigl(*[\Psi(w_1) - \Psi(w_2)]\bigr) \;\le\; (a_0 + b_0 r) r\,N_s(w_1 - w_2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+All $35\times 35$ Gram identities and transport relations $|\iota_V(*\phi_0)|^2 = 4|V|^2$, $*(\iota_V(*\phi_0)) = -V^\flat \wedge \phi_0$ are proved in exact $\Q$ in \code{step01\_03\_exact/\allowbreak test\_steps\_1\_2\_3\_\allowbreak exact\_a300.py}; differentiating $*D\Psi(w)v$ across chords of length $d_g(x, y) \le s$ (where $|\Pcal_\gamma\phi_a(x) - \phi_a(y)|_g \le s\beta$) yields \eqref{eq:nonlinear-bounds}.
+\end{proof}
+
+\section{Exact rational scalar witness (Step~15)}
+\label{sec:witness}
+
+Collecting the certified exact rational operands from Certificates~\ref{cert:step4}, \ref{cert:step5}, and~\ref{cert:step14} and Proposition~\ref{prop:nonlinear} at $r = 1/1250$:
+\begin{equation}
+\label{eq:exact-operands}
+\begin{aligned}
+W &= 0, & D_0 &= \frac{3748444179309}{125000000000000000},\\
+K &= \frac{6540266259993}{500000000000}, & \kappa &= \frac{82973200152763}{250000000000},\\
+\beta &= \frac{5997510687}{200000000000000}, & a_0 &= \frac{551684325997510687}{160000000000000000},\\
+b_0 &= \frac{75}{8}, & r &= \frac{1}{1250}.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}[Strict rational ball, self-map, and contraction inequalities at $a = 1/300$]
+\label{prop:rational-gate}
+With $s = 1/12000$ and \eqref{eq:exact-operands}, set $L = W + K D_0 = \frac{24515822993401803705084837}{62500000000000000000000000000} \le 0.000392253168$. Then:
+\begin{align}
+r + s\beta &\;=\; \frac{640001999170229}{800000000000000000} \;<\; \frac{1}{100}, \label{eq:gate-radius}\\
+\begin{split}
+r - L - \frac{\kappa}{2}(a_0 + b_0 r) r^2
+&\;=\; \frac{5093772170879470562884200921819}{125000000000000000000000000000000000}\\
+&\;>\; 0.000040750177 \;>\; 0,
+\end{split} \label{eq:gate-selfmap}\\
+\kappa(a_0 + b_0 r) r
+&\;=\; \frac{45874581842316922026946125078181}{50000000000000000000000000000000}
+\;<\; 0.917492 \;<\; 1. \label{eq:gate-slope}
+\end{align}
+(The self-map and contraction inequalities \eqref{eq:gate-selfmap}--\eqref{eq:gate-slope} remain valid even if $H_3 = 15$ is replaced by the conservative sensitivity cap $H_3 = 1086141/40000 > 27.15$; \code{G2Proof.\allowbreak Witness.\allowbreak conservative\_\allowbreak H3\_banach\_holds}.)
+\end{proposition}
+
+\begin{proof}
+Consuming the same certified Tracks~1--3 rational operands \eqref{eq:exact-operands}, the exact integer inequalities \eqref{eq:gate-radius}--\eqref{eq:gate-slope} are verified independently in Lean~4 (theorems \code{radius\_\allowbreak strict\_lt}, \code{selfmap\_\allowbreak strict}, and \code{slope\_\allowbreak strict\_\allowbreak lt\_one} of \code{G2Proof.\allowbreak Witness}), in exact C11/GMP \code{mpq\_t} (\code{cert\_\allowbreak step10\_14\_\allowbreak kappa\_a300.c}), and in pure Python \code{Fraction} (\code{replay\_phase4.sh}, invoked by \code{replay\_all.sh}).
+\end{proof}
+
+\section{Fixed point, elliptic regularity, and Stokes gauge removal (Step~16)}
+\label{sec:fixed-point}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\textbf{Part 1: Banach contraction.}
+On the complete metric space $\mathcal{B}_r = \{w \in C^{0,1/2}_{\mathrm{inv}}(M, \Lambda^3) : N_s(w) \le r\}$ ($r = 1/1250$, $s = 1/12000$), Certificates~\ref{cert:step4} and~\ref{cert:step5} give $N_s(dA\tau) \le K\|\tau\|_{\infty,g} \le K D_0 = L$. By \eqref{eq:gate-radius}, $r + s\beta < 1/100$, so Proposition~\ref{prop:nonlinear}, Certificate~\ref{cert:step14}, and Proposition~\ref{prop:rational-gate} show that $\Fcal(w) = dA\tau - dT(*\Psi(w))$ maps $\mathcal{B}_r$ into $\mathcal{B}_r$ with Lipschitz constant $< 0.917492 < 1$. By the Banach fixed-point theorem (\code{G2Proof.\allowbreak Banach.\allowbreak exists\_unique\_\allowbreak fixed\_point\_closed\_ball}), there exists a unique fixed point $w \in \mathcal{B}_r$ of $\Fcal$.
+
+\medskip
+\noindent\textbf{Part 2: Weak PDE and $C^\infty$ elliptic bootstrap.}
+Put $\eta = A\tau - T(*\Psi(w)) \in H^1_{\mathrm{inv}}(M, E)$. Then $d\eta = w \in C^{0,1/2}$, $\phit = \phi_a + d\eta$ is closed and strictly positive everywhere ($|d\eta|_g \le 1/1250 < 1/2$, Proposition~\ref{prop:metric-map}(b)), and $G_{\mathrm{sym}}$-averaging extends $Q(\eta, v) = (\tau, v)_g + (*\Psi(w), dv)_g$ from $H^1_{\mathrm{inv}}(M, E)$ to all $v \in H^1(M, E)$, giving \eqref{eq:nonlinear-pde} distributionally. Since $\delta\eta = -*(d\eta \wedge \phi_a) \in C^{0,1/2}$, Hodge decomposition \cite[Ch.~6]{Warner1983} and Schauder estimates give $\eta \in C^{1,1/2}(M, E)$. At $w = 0$ the principal symbol on $\Lambda^2_{14}$ is $|\xi|^2 I_{14}$ ($28$-covector $\mathrm{Sym}^2(\R^7)$ check in \code{test\_topology\_\allowbreak and\_bolt\_exact.py}), and on $|w|_g \le r = 1/1250$ the principal perturbation is at most $(c_{\mathrm{nl}} + \tfrac{1}{2}H_3 r)r = \frac{3454027}{1250000000} < 0.0028 < 1$, so the quasilinear divergence system is uniformly strongly elliptic, difference quotients \cite[\S4.3]{GiaquintaMartinazzi2012} give $\eta \in H^2_{\mathrm{loc}}$, and interior Schauder bootstrapping \cite[Ch.~5]{GiaquintaMartinazzi2012} yields $\eta \in C^\infty(M, E)$.
+
+\medskip
+\noindent\textbf{Part 3: Exact Stokes gauge removal.}
+Put $B_{\mathrm{tor}} = -*_{\phi_a} d\Theta(\phit) = (B_{\mathrm{tor}})_7 + (B_{\mathrm{tor}})_{14} \in \Omega^2(M)$ and $\alpha = \delta\eta \in \Omega^1(M)$. Because $\phit = \phi_a + d\eta$ is smooth, closed, and positive, its intrinsic torsion has $\phit$-type $14$ \cite{Bryant2006}, so $\langle B_{\mathrm{tor}}, \iota_X\phit\rangle_g = 0$ for all $X \in TM$. Using the contraction map $L_{\phi_a}(X) = \iota_X\phi_a$ (which satisfies $L_{\phi_a}^T L_{\phi_a} = 3 I_7$, hence $|\iota_X\phi_a|_g = \sqrt{3}\,|X|_g$) and $|\phit - \phi_a|_g \le r$ gives $|(B_{\mathrm{tor}})_7|_g \le \tfrac{r}{\sqrt{3} - r}|(B_{\mathrm{tor}})_{14}|_g$. The projected smooth PDE \eqref{eq:nonlinear-pde} reads $(B_{\mathrm{tor}})_{14} = \tfrac{3}{2}(d\alpha)_{14}$, Stokes' theorem applied to $d\alpha \wedge d\alpha \wedge \phi_a$ gives $\|(d\alpha)_{14}\|_{L^2(g)}^2 = 2\|(d\alpha)_7\|_{L^2(g)}^2$, and $\delta B_{\mathrm{tor}} = 0$ gives
+\[
+0 \;=\; (B_{\mathrm{tor}}, d\alpha)_g \;\ge\; \tfrac{3}{2}\|(d\alpha)_{14}\|_{L^2}^2\left(1 - \frac{r}{\sqrt{2}(\sqrt{3} - r)}\right).
+\]
+At $r = 1/1250$, we have $\frac{r}{\sqrt{2}(\sqrt{3} - r)} < 0.000327 < 1$ (\code{G2Proof.Witness.gauge\_ratio\_lt\_327e6} and \code{G2Proof.Main.section6\_gauge\_removal}). Hence $(d\alpha)_{14} = (d\alpha)_7 = 0$, so $\|\alpha\|_{L^2(g)}^2 = (\delta\eta, \alpha)_g = (\eta, d\alpha)_g = 0$ gives $\alpha = 0$, and $(B_{\mathrm{tor}})_{14} = (B_{\mathrm{tor}})_7 = 0$, so $d\Theta(\phit) = 0$ and $\phit$ is torsion-free \cite{FernandezGray1982}.
+\end{proof}
+
+\section{Self-contained verification architecture and disclosures}
+\label{sec:verification}
+
+\subsection{Clean-room verification tracks and zero-receipt provenance}
+
+Every numerical and algebraic certificate in this paper is generated directly from source code in the accompanying repository using GNU MPFR \cite{FousseEtAl2007} and Lean~4 \cite{deMouraUllrich2021} (Table~\ref{tab:verification}). All $21$ Step~7 pole-kind resolvent jobs were computed from scratch by \code{cert\_step07\_09\_model\_a300.c} ($\approx 63\,\mathrm{min}$ on $12$ threads, zero archived receipts or \code{.npz} snapshots); the unified runner \code{bash replay\_all.sh} performs a fast smoke replay ($\approx 7.1\,\mathrm{min}$ end to end, live-checking Pole~6 ($\hat{\rho}_6 = 29$) Kind~0 and regenerating Steps~1--6 and~10--14 from scratch in an isolated sandbox), while \code{bash replay\_all.sh --full-step07} additionally deletes and regenerates all $21$ Step~7 jobs from scratch. All $69$ Python, C11, and header files are modular ($< 800$ lines each), verified by abstract syntax tree (AST) and static audits to contain zero bare \code{assert} statements, zero IEEE-754 float literals or \code{float()} calls in exact-$\Q$ scripts, zero external CAS/numerical imports (\code{numpy}, \code{scipy}, \code{sympy}, \code{mpmath}), and zero \code{-ffast-math} flags; repository-wide and Lean~4 static checks further verify zero \code{.npz} blobs and zero \code{sorry}, \code{admit}, \code{native\_decide}, or custom axioms in Lean~4. Cross-track exact rational parity (\code{verification/\allowbreak audit\_cross\_track\_\allowbreak parity\_a300.py}) verifies that all $49$ machine-generated \code{ExactQ} constants (together with four fixed or derived rational witnesses) in \code{lean4/\allowbreak G2Proof/\allowbreak ExactWitness.lean} match \code{data/*.dat} and \code{data/*.json}.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of the self-contained verification tracks at $a = 1/300$, $s = 1/12000$ (unified runner \code{bash replay\_all.sh}: $\approx 7.1\,\mathrm{min}$ end to end in smoke mode including dual-mode Python runs and compilation, or $\approx 69\,\mathrm{min}$ with \code{--full-step07}).}
+\label{tab:verification}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{7.3cm}>{\raggedleft\arraybackslash}p{2.3cm}@{}}
+\toprule
+Track & Toolchain / Precision & Components verified from source & Runtime \\
+\midrule
+1. Exact $\Q$ & Pure Python \texttt{Fraction} ($10$ modules, zero floats, zero external libraries) & Step~1 $35\times 35$ $G^{(2)}, G^{(3)}$ \& $|D^3\Theta| < H_3 = 15$; Step~2 charts, quaternions, Prop.~\ref{prop:core-id} $SO(4)$ bolt lift, Prop.~\ref{prop:smooth-join} $24$-pair $G_{\mathrm{sym}}$ lift, metric-map Gram, torsion $\sqrt{5}$, $\mathrm{pot}$, $48$-axis separation, Joyce conjugacy; Step~3 weak form, Cartan curvature, $63$ (Step~3) $+ 71$ (Step~5) Sturm minors, stabilizer, Hardy supersolutions, Weitzenb\"ock $\sqrt{5/2}$; Step~4 spherical/cutoff torsion identities; Step~5 Hodge/Bernstein identities; Step~6 $T_0$, $G_{\mathrm{flat}}$ $LDL^T$, driven ball; Step~8 $\EH_1$ Cartan curvature-parametrix operators \& $36$ Gram matrices; Step~10 radial flattening, $22$ Peter--Weyl blocks, $\Omega_0 = 171/10$; cross-track parity & $\approx 1.1\,\mathrm{min}$ \\
+2. MPFR-192 Steps~1--5 & Pure C11 + GMP/MPFR (\code{-std=c11 -O3 -Wall -Wextra -Werror}, no \code{-ffast-math}) & Order-3/4 interval Taylor-jet unit tests; Step~2 Ewald + $602$-cell physical jet cover (\code{cert\_step02\_jets\_a300.c}); Step~1/3 coercivity $\ge 76.5$ \& Cor.~\ref{cor:energy} (\code{cert\_step01\_03\_a300.c}); Step~4 zero-trial defect $D_0$ (\code{cert\_step04\_trial\_a300.c}); Step~5 zero-receipt plain inverse $K \le 13.080533$ (\code{cert\_step05\_plain\_a300.c}) & $\approx 0.5\,\mathrm{min}$ \\
+3. MPFR Steps~7--14 & Pure C11 + GMP/MPFR (192-bit; 256/640-bit in Step~11; $40$ modular files, \code{receipts = 0}, \code{R9 = 0}, zero \code{.npz}) & Direct 1D Chebyshev resolvent + 192-bit MPFR residual/tail/cut certifier across $7$ poles $\times 3$ kinds, $7 \times 240$-box Step~8 continuum comparison, Step~9 pair/$\beta_b$ (\code{cert\_step07\_09\_model\_a300.c}: $\approx 63\,\mathrm{min}$ full cold sweep on $12$ threads, $\approx 36\,\mathrm{s}$ Pole~6 ($\hat{\rho}_6 = 29$) live smoke check); Step~11 Bessel/field envelopes, Step~10 discrepancy, Step~12 noncore 7D staircases, Steps~13--14 exact $\Q$ $\kappa$ \& Banach gate (\code{cert\_step10\_14\_kappa\_a300.c}) & $\approx 4.0\,\mathrm{min}$ (smoke) / $67\,\mathrm{min}$ (cold) \\
+4. Lean~4 & Lean~4 \texttt{v4.35.0} (zero \texttt{sorry}, zero custom axioms, zero Mathlib) & All $53$ exact rational witness constants \& inequalities (Prop.~\ref{prop:rational-gate}, Step~5 box, four-zone cover, four-summand core totals, $\kappa$, conservative $H_3$); Joyce conjugacy \& van Kampen pushout; Banach fixed-point theorem on closed ball; Stokes gauge removal; typed-interface assembly of Theorem~\ref{thm:main} \& Corollary~\ref{cor:full-holonomy} from \texttt{FixedScaleCertificate} \& \texttt{JoyceHolonomyInterface} & $\approx 0.1\,\mathrm{min}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope of the Lean~4 formalization and trusted computing base.}
+The rational witness inequalities of Proposition~\ref{prop:rational-gate}, the Step~1/2/5/14 rational identities, and the Joyce affine conjugacy identities on $\Q^7$ (extending to $\R^7$ and $T^7$ by affinity) are machine-checked unconditionally inside the Lean~4 kernel via \code{decide} (without \code{native\_decide}), and the Seifert--van Kampen pushout induction (\code{G2Proof.Topology}) is proved directly by structural induction on the $12$ surgeries. The Banach fixed-point, Stokes gauge-removal, and assembly theorems (\code{theorem1\_torsion\_free\_G2} and \code{corollary2\_full\_G2\_holonomy}) are formalized over any Archimedean \code{OrderedRealField} with square roots and rational embedding, taking the abstract algebraic-Banach shell \code{FixedScaleCertificate} (whose trial fields \code{u\_tilde} and \code{L\_op} are discharged analytically via $\ut \equiv 0$, $d(0) = 0$, and $\Lcal(0) = 0$) and \code{JoyceHolonomyInterface} as explicit hypotheses; the analytic and geometric instantiation of those hypotheses on $(M, \phi_a)$ is established in Sections~\ref{sec:intro}--\ref{sec:fixed-point} and certified from source by Tracks~1--3. The trusted computing base consists of CPython's exact arbitrary-precision integers, a standards-conforming C11 compiler (verified warning-free under both \code{clang} and \code{gcc}), GMP/MPFR, the Lean~4 kernel, and the author-checked correspondence between the prose inequalities and the shipped source code.
+
+\subsection{Computational methods and tool-use disclosure}
+
+Generative artificial intelligence (AI) tools (Gemini in Antigravity, Astra in Codex, and Qwen 4-Max for independent cross-platform Debian x86-64 verification) were used during clean-room software engineering, modular C11/GMP/MPFR and exact-$\Q$ translation, Lean~4 formalization, cross-platform auditing, and manuscript preparation, building on the earlier $a = 1/250$ software prototype \cite{Iben2026a250} (whose multi-model development history was disclosed therein). No program in the verification repository calls a language model, and no scalar constant was taken from a language-model output: every numerical bound is produced deterministically by the shipped Python \code{Fraction}, C11/GMP/MPFR, and Lean~4 programs. The author reviewed all arguments, code, computations, and conclusions and takes full responsibility for them.
+
+\section*{Statements and Declarations}
+
+\noindent\textbf{Funding.}\enspace The author funded this research personally.
+
+\medskip
+\noindent\textbf{Competing interests.}\enspace The author declares no competing interests.
+
+\medskip
+\noindent\textbf{Data and code availability.}\enspace The complete clean-room source code, exact rational collar polynomial data, C11/GMP/MPFR certifiers, Lean~4 formalization, and one-command verification runner (\code{bash replay\_all.sh}, plus \code{bash replay\_all.sh --full-step07} to regenerate all $21$ Step~7 pole-kind resolvent jobs from scratch) reproducing every numerical and formal certificate are permanently archived on Zenodo under the MIT License (concept DOI \href{https://doi.org/10.5281/zenodo.25029990}{10.5281/zenodo.25029990}; Version~1.0.0 DOI \href{https://doi.org/10.5281/zenodo.25029991}{10.5281/zenodo.25029991}).
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

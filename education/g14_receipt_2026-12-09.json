@@ -1,0 +1,71 @@
+{
+  "gate": "G14",
+  "name": "Educational-companion fidelity and transfer gate",
+  "status": "PARTIAL",
+  "exit_code": 2,
+  "metrics": {
+    "entry_count": 60,
+    "schema_version": "g14-companion-manifest/v2",
+    "manuscript_sha256": "5ca342cf10e2aed1c79a0d634633aceccabd31596be25fab0e56c1705c652a28",
+    "companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+    "g9_claims_ingested": 16,
+    "load_bearing_claims": 13,
+    "g9_claims": 16,
+    "unaccounted_nonblank_lines": 0,
+    "declared_overlaps": 5,
+    "evidence_classes_author_attested": 60,
+    "ordinary_language_words": 11058,
+    "ordinary_language_grade": 6.23,
+    "ordinary_language_max_sentence_words": 23,
+    "package_claim": "MULTIMODAL",
+    "validated_modalities": [
+      "DECK",
+      "DOCUMENT",
+      "INTERACTIVE"
+    ],
+    "shipped_artifacts": 7
+  },
+  "findings": [
+    {
+      "code": "EVIDENCE_CLASS_ATTESTED",
+      "level": "INFO",
+      "message": "60 entries: source_evidence_class is author-attested, not derived from the manuscript. EVIDENCE_PROMOTION detects self-contradiction only; whether the SOURCE class is right is carried by the human claim review, not by this check."
+    },
+    {
+      "code": "CLAIM_REVIEW_PENDING",
+      "level": "PARTIAL",
+      "message": "A named human must sign a GREEN no-unrecorded-claims review"
+    },
+    {
+      "code": "G12_NOT_GREEN",
+      "level": "PARTIAL",
+      "message": "G14 cannot release until upstream G12 is GREEN"
+    },
+    {
+      "code": "PLAIN_LANGUAGE_REVIEW_PENDING",
+      "level": "PARTIAL",
+      "message": "A named human audience reader must sign the plain-language/jargon review"
+    },
+    {
+      "code": "ASSESSMENT_RESULTS_PENDING",
+      "level": "PARTIAL",
+      "message": "Transfer assessment has not been scored"
+    },
+    {
+      "code": "HUMAN_VERDICT_PENDING",
+      "level": "PARTIAL",
+      "message": "A named human must record a GREEN transfer verdict"
+    },
+    {
+      "code": "STRICT_V2_CHECKED",
+      "level": "INFO",
+      "message": "All schema-v2 G14 domains were evaluated"
+    }
+  ],
+  "checked_at": "2026-12-10T02:47:57+00:00",
+  "inputs": {
+    "manuscript": "manuscript/paper_a300.tex",
+    "companion": "education/G2_A300_Companion.md",
+    "manifest": "education/G14_MANIFEST.json"
+  }
+}

@@ -1,0 +1,1833 @@
+{
+  "schema_version": "g14-companion-manifest/v2",
+  "edition": "Full 60-Passage G14 Educational Companion Suite for Joyce G2 at a = 1/300",
+  "status": "pre-release pending human sign-off",
+  "release_order": "AFTER_G12_FROZEN_MANUSCRIPT",
+  "source_roles": {
+    "manuscript": "g2_a300_cleanroom/manuscript/paper_a300.tex",
+    "companion": "g2_a300_harness_run/G14_companion/G2_A300_Companion.md"
+  },
+  "canonical_sources": {
+    "g2_a300_cleanroom/manuscript/paper_a300.tex": {
+      "sha256": "5ca342cf10e2aed1c79a0d634633aceccabd31596be25fab0e56c1705c652a28",
+      "lines": 635,
+      "line_locator_basis": "inclusive line numbers in G12-frozen paper_a300.tex"
+    },
+    "g2_a300_harness_run/G14_companion/G2_A300_Companion.md": {
+      "sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+      "lines": 994
+    }
+  },
+  "entry_count": 60,
+  "entries": [
+    {
+      "index": 1,
+      "key": "P01",
+      "title": "Abstract overview: the Joyce gluing gap and locking scale a = 1/300",
+      "section": "Abstract and Front Matter",
+      "source_range": [
+        68,
+        70
+      ],
+      "source_excerpt_sha256": "08b79c6314c1313b73f60802d63fe9833d97e383afb02d2648c6deadfec53855",
+      "body_sha256": "1fc7dbc9a5c204a86d899f341393e7bb2b6b2734388d45d60a8d35d686519315",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB01"
+      ]
+    },
+    {
+      "index": 2,
+      "key": "P02",
+      "title": "Abstract bounds: zero receipts, four certified constants, and Lean 4 scope",
+      "section": "Abstract and Front Matter",
+      "source_range": [
+        68,
+        70
+      ],
+      "source_excerpt_sha256": "08b79c6314c1313b73f60802d63fe9833d97e383afb02d2648c6deadfec53855",
+      "body_sha256": "8762e36713b49d829b1f6fa510c91d08fc7e13f4ec93b92f59a96c4cafd61ef3",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB01"
+      ]
+    },
+    {
+      "index": 3,
+      "key": "P03",
+      "title": "Keywords, subject classifications, and reading map of the paper",
+      "section": "Abstract and Front Matter",
+      "source_range": [
+        72,
+        84
+      ],
+      "source_excerpt_sha256": "c349786afea834f1ce887f5791bfdf5d441b7a4f1c843329211f541f51b70e2e",
+      "body_sha256": "dd9703028046668900ca7e49f609a3d1662ede5785b7f31f36c357d59a9dcdb9",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB01"
+      ]
+    },
+    {
+      "index": 4,
+      "key": "P04",
+      "title": "Joyce's gluing construction and twenty-five years of analytic extensions",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        86,
+        92
+      ],
+      "source_excerpt_sha256": "78e0b0d0acdbbc35c8fa69854cbd31540c1617c12583bbc99aab066cbe4d65f5",
+      "body_sha256": "7f7d1bd5c24a7a4fe00a354f23340e027095405fdf73a2222858ae78a3091391",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB02"
+      ]
+    },
+    {
+      "index": 5,
+      "key": "P05",
+      "title": "Why asymptotic gluing gives no threshold and recent computer-assisted benchmarks",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        93,
+        93
+      ],
+      "source_excerpt_sha256": "51de1af1ef3b4b549b10ba87be1a4ff59894881bdc00f40dfd6547927ddef2be",
+      "body_sha256": "294db177cd7b72310b4f17c3be4a73b4b77e9b4329251ec964ff18a8156e70d1",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB02"
+      ]
+    },
+    {
+      "index": 6,
+      "key": "P06",
+      "title": "Three structural features that make the a = 1/300 proof self-contained from source",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        95,
+        100
+      ],
+      "source_excerpt_sha256": "bced9802f8fdedb737c1c7ed5ea742c512e3ddd907a417cac5854cf821ed2793",
+      "body_sha256": "35f7e25be0f11ae22717087618c2bebc02a49afb2a03c8c7b619778c03854ebd",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB02"
+      ]
+    },
+    {
+      "index": 7,
+      "key": "P07",
+      "title": "The orbifold group Gamma, the 1,024-element symmetry group G_sym, and torsion tau",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        102,
+        114
+      ],
+      "source_excerpt_sha256": "ba794138f1cc3ac185cfde85bf8c60d714aa83781e5d1b3ea996f07fa5620b81",
+      "body_sha256": "bd63f44655646eed935986f30753b62a6ed9dcd993b64c3da99dedfb73b054f9",
+      "evidence_status": "DEFINITION. Fixes a geometric object, norm, operator, or notation used throughout the proof.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "LB03"
+      ]
+    },
+    {
+      "index": 8,
+      "key": "P08",
+      "title": "Pointwise exterior norms and the parallel-transported Holder norm N_s",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        115,
+        120
+      ],
+      "source_excerpt_sha256": "6df247e77b629591dd4b855a289190a4e8a162cf626e2ecf5eaee922ee27f50b",
+      "body_sha256": "c2956a60d7920f9340d509993a30bbf9f7ec91ddfcf1db5ba09ce966baf291e3",
+      "evidence_status": "DEFINITION. Fixes a geometric object, norm, operator, or notation used throughout the proof.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "LB03"
+      ]
+    },
+    {
+      "index": 9,
+      "key": "P09",
+      "title": "Main Existence Theorem: a smooth torsion-free G2 three-form inside radius 1/1250",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        122,
+        140
+      ],
+      "source_excerpt_sha256": "d63ae2f135106a9f739e3c61172faa810d2a3f10d2b752a17592adf4eecd6abf",
+      "body_sha256": "c3d6399f3d2d201ac7cd00009141ad4d35a168030ef9c86442881ff42687ee17",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C01_R_WITNESS"
+      ]
+    },
+    {
+      "index": 10,
+      "key": "P10",
+      "title": "Full G2 holonomy via Joyce conjugacy, Armstrong's theorem, and twelve surgeries",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        142,
+        158
+      ],
+      "source_excerpt_sha256": "fe9404c3d3017e6388cd3593faf2dc1a2d98a7b2dd6f8c5c31842c3ad17ea7c8",
+      "body_sha256": "c2462e94af5b61cb0b3d9a77762813e676d86042702dca55d8e0dca63c46751f",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB04"
+      ]
+    },
+    {
+      "index": 11,
+      "key": "P11",
+      "title": "Joyce's gauge-fixed nonlinear PDE and its symmetric weak energy form Q(u, v)",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        159,
+        171
+      ],
+      "source_excerpt_sha256": "d54632880a9797bb18dde1954a4f54b72543d9f3528fe4efaa2d77ece9be767f",
+      "body_sha256": "d30d10cf4a9e014e1886cfb302941635d1ac36b69d70f1a6858b77ab552ea823",
+      "evidence_status": "DEFINITION. Fixes a geometric object, norm, operator, or notation used throughout the proof.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "LB05"
+      ]
+    },
+    {
+      "index": 12,
+      "key": "P12",
+      "title": "Two linear inverses, the four continuum bounds, and the 16-step roadmap",
+      "section": "Introduction, main results, and proof overview",
+      "source_range": [
+        172,
+        180
+      ],
+      "source_excerpt_sha256": "318b900ec43864224d4350d863e98a62297126c0de065bee3de8de4e36a279d8",
+      "body_sha256": "5ccad1c9bea129e197d852e7292cd21ab924df5da297eb6efd2efe3be3b0584b",
+      "evidence_status": "DEFINITION. Fixes a geometric object, norm, operator, or notation used throughout the proof.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "LB05"
+      ]
+    },
+    {
+      "index": 13,
+      "key": "P13",
+      "title": "Counting the 48 singular three-tori and proving tubes of radius 0.12 stay disjoint",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        181,
+        193
+      ],
+      "source_excerpt_sha256": "6d63f6bf2e054e0c6c66c132a06c1288551b1229204c5a449da0ef68aa29ffbc",
+      "body_sha256": "9f98ca6565c8d30dd3da9c52b7597d567d1023045022519cff96bbe8d2d1e639",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB06"
+      ]
+    },
+    {
+      "index": 14,
+      "key": "P14",
+      "title": "Canonical flat three-form, signed orthogonal chart matrices, and global clearance R(x)",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        195,
+        219
+      ],
+      "source_excerpt_sha256": "689339bc4b1615bcbf747f351d1163a7670753d8f33664f49505b73f0de502db",
+      "body_sha256": "c8e31e7f1eddf2159fedd32f5895fd07c4b323e8afa1e00f3a03fe4e28c6ba0a",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB06"
+      ]
+    },
+    {
+      "index": 15,
+      "key": "P15",
+      "title": "Quaternion frames and the exact torsion-free Eguchi-Hanson core form",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        221,
+        240
+      ],
+      "source_excerpt_sha256": "453042a057fc77e723b538f6a8ea16c45467d36b216053212c99a53bad26f992",
+      "body_sha256": "56dc18a8b96c88c39a37dfaa76ca0dac6be38e742e236fae4e086c345c62c9af",
+      "evidence_status": "DEFINITION. Fixes a geometric object, norm, operator, or notation used throughout the proof.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "LB07"
+      ]
+    },
+    {
+      "index": 16,
+      "key": "P16",
+      "title": "Matching the physical core to the Maurer-Cartan heat model",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        242,
+        245
+      ],
+      "source_excerpt_sha256": "cf702be4990a0305de143799f01aac597b1d92e6a39a4e9a14ff18051695609c",
+      "body_sha256": "0397863de286c7ab3529f1f81f57c82311e459858c7ca9f1284e5aede1e856d8",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB07"
+      ]
+    },
+    {
+      "index": 17,
+      "key": "P17",
+      "title": "Proving smooth core isometry right across the bolt using SO(4) and blow-up charts",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        247,
+        249
+      ],
+      "source_excerpt_sha256": "c2f1596cd05c32faa0b4bc74066b0f1eae6cf3fa40790d2824b4ad82e3c3ed28",
+      "body_sha256": "e273a8c838fd6e64cececa5070d5ae735befb7622f9902e253f960c50d1ffce9",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB07"
+      ]
+    },
+    {
+      "index": 18,
+      "key": "P18",
+      "title": "Smooth cutoffs and exact-rational Chebyshev polynomials on the transition collar",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        251,
+        265
+      ],
+      "source_excerpt_sha256": "e684a0aeb7ca02e0d97f08b39f8314d59a3bc7ccf1be2f925a98df72098232d7",
+      "body_sha256": "ae4f42467069b55e9c870125292300b965350764494aac8357edceb4e51ec5b0",
+      "evidence_status": "DEFINITION. Fixes a geometric object, norm, operator, or notation used throughout the proof.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "LB08"
+      ]
+    },
+    {
+      "index": 19,
+      "key": "P19",
+      "title": "The four-dimensional Ewald periodic dipole and the glued collar three-form",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        266,
+        270
+      ],
+      "source_excerpt_sha256": "bf1aa46e0329398052e36eacfa323fb5c5c94c8e3b9e1b47c1db46ccd8b59ae7",
+      "body_sha256": "d7c7216ee327a5055baf71a80c0cc856dbbd56a96b1f7077f83cb1bd4f5a81a8",
+      "evidence_status": "DEFINITION. Fixes a geometric object, norm, operator, or notation used throughout the proof.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "LB08"
+      ]
+    },
+    {
+      "index": 20,
+      "key": "P20",
+      "title": "Infinite-order smooth joins, exact dipole cancellation, and G_sym-invariance across bolts",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        272,
+        279
+      ],
+      "source_excerpt_sha256": "2196dafe7f0c8e31330e3d6bb5519948b7820e3415e765fb60f115704711d663",
+      "body_sha256": "91eb86f2bbfe74751ac65cb15f0f455776e8abc50bb86b0762e356949e9fa03e",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB08"
+      ]
+    },
+    {
+      "index": 21,
+      "key": "P21",
+      "title": "Flat exterior chart norms: distortion k_g, Christoffel symbols, and Riemann curvature",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        281,
+        283
+      ],
+      "source_excerpt_sha256": "a9124a31827a5878d6255d007671dfd0c993e16315a56fd1f00149fbe7332ee4",
+      "body_sha256": "175acc91ca439d024eb10fda60b51928a0476ae7912f34d9c14d95091a483519",
+      "evidence_status": "DEFINITION. Fixes a geometric object, norm, operator, or notation used throughout the proof.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "LB09"
+      ]
+    },
+    {
+      "index": 22,
+      "key": "P22",
+      "title": "How perturbations of phi control metric distortion, curvature, and torsion",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        285,
+        293
+      ],
+      "source_excerpt_sha256": "35af5ab33a6d29f03de816897f241430a3c5bf4d100231b190661016d703e8c5",
+      "body_sha256": "1f1af28b5e270d59bc34887715a3a146523e442b04bd0ba04eb9ae2348057e2c",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB09"
+      ]
+    },
+    {
+      "index": 23,
+      "key": "P23",
+      "title": "Proving the metric-map and curvature conversion inequalities from scratch",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        295,
+        297
+      ],
+      "source_excerpt_sha256": "ab78844454bd6fd1b6047c524cce0c87c3098f873e6e71fd87762266d6601863",
+      "body_sha256": "d0c130a2a4efcfe597f35cb85484fedb551dc6b173f1e6b94fde53a5725fc470",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB09"
+      ]
+    },
+    {
+      "index": 24,
+      "key": "P24",
+      "title": "Certifying positivity and exterior geometry across 602 contiguous radial cells",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        299,
+        310
+      ],
+      "source_excerpt_sha256": "fd62b405efb3c9de41194255c56bd198b35f83aa841c9eb90b5bb98c0e3a7f6d",
+      "body_sha256": "775f7319392e8d02d7fcb38f87be80f6496e64b349a83f04024a4b09eb719aca",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C02_K_EXT",
+        "C03_TAU2_EXT"
+      ]
+    },
+    {
+      "index": 25,
+      "key": "P25",
+      "title": "Exact cores, far-region rational positivity, Ewald lattice sums, and order-4 jets",
+      "section": "Orbifold resolution, explicit background three-form phi_a, and metric jets",
+      "source_range": [
+        311,
+        312
+      ],
+      "source_excerpt_sha256": "25f82cd4c701ba478ab7acb8d6beadfcb7ae09dd58f45eabe1fd40e3e40a1d76",
+      "body_sha256": "a33ffe14e2e160ba88c006bbe67571ab3c7a15ab42b8e163de05e56a8eef6eb8",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C02_K_EXT",
+        "C03_TAU2_EXT"
+      ]
+    },
+    {
+      "index": 26,
+      "key": "P26",
+      "title": "Converting the linearized G2 operator into the symmetric energy form Q(u, v)",
+      "section": "The gauge-fixed weak operator and global L2-coercivity",
+      "source_range": [
+        314,
+        324
+      ],
+      "source_excerpt_sha256": "82d9ecfdffcd68d98b757a7135c5117d1d98d11d1e02e5408f66af776b9b6e37",
+      "body_sha256": "4d0834e4b4709332630fbffe7fe1e94f42f63f4140d47dfdc1be6bcd717cfa7a",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB05"
+      ]
+    },
+    {
+      "index": 27,
+      "key": "P27",
+      "title": "Global L2-coercivity theorem: why Q(u, u) stays strictly above 76.5 ||u||^2",
+      "section": "The gauge-fixed weak operator and global L2-coercivity",
+      "source_range": [
+        326,
+        336
+      ],
+      "source_excerpt_sha256": "0411e2108af512bfe966271991c1365dcf6404c6c97f968adadef406048425de",
+      "body_sha256": "c3b5fd784d2f034211c776d0b13bbc8d4902efac25dc147ea6324fe4099e74a6",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C04_COERCIVITY"
+      ]
+    },
+    {
+      "index": 28,
+      "key": "P28",
+      "title": "Coercivity on the exact cores: 63 Sturm minors, symmetry rules, and Hardy barriers",
+      "section": "The gauge-fixed weak operator and global L2-coercivity",
+      "source_range": [
+        337,
+        346
+      ],
+      "source_excerpt_sha256": "65dbadcae9ee69a899c07f70415d5b5f039fabc884eefc1586160bec3a7a89db",
+      "body_sha256": "a7ebe6e40688a591e68bb92cfe418189a422633a7751b3942a2e1d17a439d6f3",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C04_COERCIVITY"
+      ]
+    },
+    {
+      "index": 29,
+      "key": "P29",
+      "title": "Coercivity on the exterior: harmonic extension across 48 shells and the 76.524 floor",
+      "section": "The gauge-fixed weak operator and global L2-coercivity",
+      "source_range": [
+        347,
+        358
+      ],
+      "source_excerpt_sha256": "9b02f22c30d915bac3f9025eb0b15e18ae5a304f9be1171257261d90b6fb2067",
+      "body_sha256": "9b163aa074a9642ec66284b255d367364c715376cb30eed88f1c6cfbc64c4db7",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C04_COERCIVITY"
+      ]
+    },
+    {
+      "index": 30,
+      "key": "P30",
+      "title": "Lax-Milgram existence and seven certified energy caps on a lifted half-period cell",
+      "section": "The gauge-fixed weak operator and global L2-coercivity",
+      "source_range": [
+        360,
+        371
+      ],
+      "source_excerpt_sha256": "05d1fcdd37bb33b908b0d42175e4edb6a79f50eb5256920526fb51f4ef2f5f23",
+      "body_sha256": "9a41f3dd28c3ef9c88e1d4d60cc2f2e7f94947e468ff81e6e3afbe7c99735011",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB10"
+      ]
+    },
+    {
+      "index": 31,
+      "key": "P31",
+      "title": "Choosing the globally smooth zero trial form (W = 0) and certifying defect D0",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        373,
+        389
+      ],
+      "source_excerpt_sha256": "bc78dc6c2744b7a4b6efa114e322ad75214bdc288726da971ad2970feb50c17b",
+      "body_sha256": "0455db98adf503e23081cd2a1ed7061230e4d866c9420fd8aeb38d1ff6cb6877",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C05_W_ZERO",
+        "C06_D0_DEFECT"
+      ]
+    },
+    {
+      "index": 32,
+      "key": "P32",
+      "title": "Reading Table 1: the four radial strata partitioning M for background torsion",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        391,
+        407
+      ],
+      "source_excerpt_sha256": "86c66effcb5840a1ef4d03660adf2cc2c1beb621e00e2793793b131424cda515",
+      "body_sha256": "8ec427af78c01b39f47ed0d936d7302dbe4428473d5c4fbd3afbe77470de8651",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C06_D0_DEFECT"
+      ]
+    },
+    {
+      "index": 33,
+      "key": "P33",
+      "title": "Elliptic regularity for Ac and the self-consistent scaling-box proof trick",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        409,
+        412
+      ],
+      "source_excerpt_sha256": "afef1965d73becd86e75f45338f5de2ef2eee5a5c19a3bdf5a5aaaae80f583c1",
+      "body_sha256": "e7c516c5362eae23f23ce37f57000077c8503312f9c3afce9beaa2ab1c541fc0",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C07_K_INF",
+        "C08_K_HALF"
+      ]
+    },
+    {
+      "index": 34,
+      "key": "P34",
+      "title": "Home cylinders, flat-torus Green representation, and Kato annulus barriers in Step 5",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        414,
+        416
+      ],
+      "source_excerpt_sha256": "9a87dbd031948eb30fcd1edb70d4a994b64ebd794b23cb0c775cd8b14fc55238",
+      "body_sha256": "57fa71d05cf8871672ca25a8af7f6574c88809d72057a68df389fae20bb7433d",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C07_K_INF"
+      ]
+    },
+    {
+      "index": 35,
+      "key": "P35",
+      "title": "Closing the Step 5 scaling box: 97 bolt cells, pair slopes, and total K = 13.080533",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        416,
+        424
+      ],
+      "source_excerpt_sha256": "055e98507054cc4388a439644af68e4913294fb8c4db2fe7de40a9ef29c29b27",
+      "body_sha256": "c711559a5a675bd9b8597a25a910b12e4d3d113e6495a10c5677964b69de0ad3",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C07_K_INF",
+        "C08_K_HALF",
+        "C09_K_TOTAL"
+      ]
+    },
+    {
+      "index": 36,
+      "key": "P36",
+      "title": "Schauder regularity for T omega and absorbing the singlet component of omega",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        426,
+        429
+      ],
+      "source_excerpt_sha256": "6fa13d7494a8f1d9062588bdb0de60b4b991c68ed85bf6588058b7aca42222fc",
+      "body_sha256": "2d5492982d1c6416d66567c59bd7409c8ed58edcc01a4086b63fb95c01a848f0",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C10_SINGLET"
+      ]
+    },
+    {
+      "index": 37,
+      "key": "P37",
+      "title": "Injectivity radius lower bound: why short chords never wrap around M",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        431,
+        432
+      ],
+      "source_excerpt_sha256": "89defd7dc6eed9860c9c45291e94fe518a131fb32025e5ddd4ce5dbf70adfce7",
+      "body_sha256": "560e0be83b097301933738f41dec119e02e7ce9ef5146144228c6a0591c50a91",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C10_SINGLET"
+      ]
+    },
+    {
+      "index": 38,
+      "key": "P38",
+      "title": "Local singular integrals in Step 6: contact matrix T_0, flat pair constant, and global prefix",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        432,
+        432
+      ],
+      "source_excerpt_sha256": "4cb3d404614851b80b8923db13bdd42158f9cede2077b599e2a97476b122f613",
+      "body_sha256": "7e3b1386c6b4a23e646de14edb3a362e9a2f3258c3789be6ef2a918a4f2e427d",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C10_SINGLET"
+      ]
+    },
+    {
+      "index": 39,
+      "key": "P39",
+      "title": "Run-time core model on EH_1 x T^3_{150}: Chebyshev resolvents and 1,680-box continuum comparison",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        434,
+        435
+      ],
+      "source_excerpt_sha256": "57b2e106fb59d98ad9a6e4698edf967fee84d17445d690a664e78fae8882226d",
+      "body_sha256": "16b2fec3aae59a4028f2d9f7715f989de8044413d1191d5904e0f116bb6cbb57",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C11_KAPPA_P",
+        "C12_KAPPA_H"
+      ]
+    },
+    {
+      "index": 40,
+      "key": "P40",
+      "title": "Reading Table 2: all seven pole face ceilings N(rho_i, t_c) across spin kinds",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        437,
+        455
+      ],
+      "source_excerpt_sha256": "c31c7dc67c590fb595cf1d3174f6dc3f76ab8f2cc621fa66acb8ded10c71ba23",
+      "body_sha256": "33bff9e7053b2b9bcb6721a46d4aee6522f62e489914ff811f5ea2eb0c671d34",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C11_KAPPA_P",
+        "C12_KAPPA_H"
+      ]
+    },
+    {
+      "index": 41,
+      "key": "P41",
+      "title": "Step 11 undifferentiated field envelopes: high-precision Bessel bounds and Voronoi sums",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        457,
+        460
+      ],
+      "source_excerpt_sha256": "192df3719f2e8f5f05ac861ec057b677e1c8eec34069b516ea45606eaeced006",
+      "body_sha256": "e9410752a538daa0d10168f5a5f4fa6270a41f6d9c323726e6e536b4538a5f29",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C11_KAPPA_P"
+      ]
+    },
+    {
+      "index": 42,
+      "key": "P42",
+      "title": "Step 10 compact-to-model discrepancy: bounding the gap between M and EH_1 x T^3_{150}",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        461,
+        461
+      ],
+      "source_excerpt_sha256": "4e63893931bf3d827d4c60fa95de96dc7279bc2d79ef11979c5e1e7aa5034332",
+      "body_sha256": "a762aae724f49694ff5710f265fec898910864717e380168f724b799c96854a3",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C11_KAPPA_P",
+        "C12_KAPPA_H"
+      ]
+    },
+    {
+      "index": 43,
+      "key": "P43",
+      "title": "Step 12 zero-padding noncore 7D enclosures across Low, Adjacent, and Far zones",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        462,
+        463
+      ],
+      "source_excerpt_sha256": "8bacca73178c2d1c5f6b533000a64d822f5c81896d158cc67d53836e2fefa93a",
+      "body_sha256": "7e598dc80ff62caa95058b50a6ff8c274a87f79a9ad12f0ed760eefb7fadaabd",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C11_KAPPA_P",
+        "C12_KAPPA_H"
+      ]
+    },
+    {
+      "index": 44,
+      "key": "P44",
+      "title": "Global differentiated inverse assembly: proving kappa = 331.892800611052",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        465,
+        476
+      ],
+      "source_excerpt_sha256": "e83b14bd04e3a23081751bd76ebb18e6e340fe29423b019ca17ae9b3a9be1d33",
+      "body_sha256": "bd14546a4aa63eb64a724d35a478436858bef8112948c6e0b0e8a9f52ef0c6b3",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C11_KAPPA_P",
+        "C12_KAPPA_H",
+        "C13_KAPPA"
+      ]
+    },
+    {
+      "index": 45,
+      "key": "P45",
+      "title": "Reading Table 3: exact four-summand core point and pair decomposition",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        478,
+        495
+      ],
+      "source_excerpt_sha256": "8a173d15d3e359ae0910d414a6abec4dffccfdd7664f1c3ed9d0c10afc2655c0",
+      "body_sha256": "eb845b7cb11447ab64ff985adb9c78efb7cda3b2a287f303c342ddb175093c1c",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C12_KAPPA_H"
+      ]
+    },
+    {
+      "index": 46,
+      "key": "P46",
+      "title": "Reading Table 4: the four-zone radial cover of [1/300, 1/2] for kappa",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        497,
+        512
+      ],
+      "source_excerpt_sha256": "b9625e890926d20012a7aaa22c5ac4b36e71ebd156173a4d28e4e49eb4f19c90",
+      "body_sha256": "e7eaa47545046972988c2d56045d402a0ed6de8adb1922d5ea02776c7d780b3e",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C11_KAPPA_P",
+        "C12_KAPPA_H"
+      ]
+    },
+    {
+      "index": 47,
+      "key": "P47",
+      "title": "Nonlinear Taylor Gram matrices and the third-derivative cap H3 = 15",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        514,
+        523
+      ],
+      "source_excerpt_sha256": "604ba2904200135bd01cc2f9db6326aa1531e6512714839bc4cc9bc535204b50",
+      "body_sha256": "7bec73480aeb171584824f35952edf11d95f63475b0983f545348e4a6f0d16e0",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB11"
+      ]
+    },
+    {
+      "index": 48,
+      "key": "P48",
+      "title": "Geodesic torsion drift beta and the quadratic and Lipschitz remainder bounds",
+      "section": "The four continuum bounds of the fixed-point map",
+      "source_range": [
+        523,
+        533
+      ],
+      "source_excerpt_sha256": "be3a711d52f591046106b5bc7dad28f81ab262a20121fdc765bd7faa6906ddf3",
+      "body_sha256": "08fdfdfcc19c0ffb46f3eb3cd365d62d41e72e0cc639aedd267ce68fec32e26d",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB11"
+      ]
+    },
+    {
+      "index": 49,
+      "key": "P49",
+      "title": "Assembling the eight exact rational operands for the Step 15 witness gate",
+      "section": "Exact rational scalar witness (Step 15)",
+      "source_range": [
+        535,
+        547
+      ],
+      "source_excerpt_sha256": "22922332429c13a45c40c2ac0b04e669de960a1a808838605b77c74a390f82b0",
+      "body_sha256": "7c479e442937e8bd750bf90ecd2eecd2e02fbb7fb8f376f63a95c6efeaf8cb12",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C01_R_WITNESS",
+        "C05_W_ZERO",
+        "C06_D0_DEFECT",
+        "C09_K_TOTAL",
+        "C13_KAPPA"
+      ]
+    },
+    {
+      "index": 50,
+      "key": "P50",
+      "title": "The three strict rational Banach inequalities and sensitivity check up to H3 > 27.15",
+      "section": "Exact rational scalar witness (Step 15)",
+      "source_range": [
+        549,
+        568
+      ],
+      "source_excerpt_sha256": "5ef4eff832ba85b2fc4f95588e60faa9fcbc03922ff471ff7159f20730b194ef",
+      "body_sha256": "059489e2e5b5afa0b1b41cb620696e9cfab94c25416d8a42e4faced8ac9bd8dc",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "C14_BANACH_L",
+        "C15_MARGIN",
+        "C16_SLOPE"
+      ]
+    },
+    {
+      "index": 51,
+      "key": "P51",
+      "title": "Closing Theorem 1.1 Part 1: Banach contraction on the complete ball B_r",
+      "section": "Fixed point, elliptic regularity, and Stokes gauge removal (Step 16)",
+      "source_range": [
+        570,
+        576
+      ],
+      "source_excerpt_sha256": "be6c036c7cdfcac3571736747111f9444af7e1fb6f69a8c4fd37b4147eaabb94",
+      "body_sha256": "483a62373139b693a1de963c1b9970259e9235663868cb14cd0c2eaf4cf6e820",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB12"
+      ]
+    },
+    {
+      "index": 52,
+      "key": "P52",
+      "title": "Closing Theorem 1.1 Part 2: weak PDE extension and C-infinity elliptic bootstrap",
+      "section": "Fixed point, elliptic regularity, and Stokes gauge removal (Step 16)",
+      "source_range": [
+        577,
+        580
+      ],
+      "source_excerpt_sha256": "219fb368e4ce7d238c98f31dbeb9713d50cbddc09dae9550d76c47d250da5e45",
+      "body_sha256": "7706818313dfc02a74f8d2800a2b51f2a074a04fe0dbd5da178513d6ed068302",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB12"
+      ]
+    },
+    {
+      "index": 53,
+      "key": "P53",
+      "title": "Closing Theorem 1.1 Part 3: exact Stokes gauge removal forcing torsion to zero",
+      "section": "Fixed point, elliptic regularity, and Stokes gauge removal (Step 16)",
+      "source_range": [
+        581,
+        588
+      ],
+      "source_excerpt_sha256": "21ab5ac1619479d679c414a1609c5d40c837b2ba8f892e3e6ccdf5d89e3e2936",
+      "body_sha256": "e093da14a08d582e013556eb498f2d0859f73ff82b724d4dcd9de5d6cbed72aa",
+      "evidence_status": "ANALYTIC. Deductive proof or outward-rounded certified enclosure verified from source code.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "LB12"
+      ]
+    },
+    {
+      "index": 54,
+      "key": "P54",
+      "title": "Reproducing every certificate from source: smoke replay versus full cold sweep",
+      "section": "Self-contained verification architecture and disclosures",
+      "source_range": [
+        590,
+        595
+      ],
+      "source_excerpt_sha256": "02e78abbba7e2d56708b0a3b1e58d1b2b62d7b7b32dd739004641a4b6bcd8c01",
+      "body_sha256": "112451c8d758d9257d21dd24a99213eaef5416005c660edcce13ebee312b6607",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB13"
+      ]
+    },
+    {
+      "index": 55,
+      "key": "P55",
+      "title": "Code modularity, AST purity rules, and 53/53 cross-track exact rational parity",
+      "section": "Self-contained verification architecture and disclosures",
+      "source_range": [
+        595,
+        595
+      ],
+      "source_excerpt_sha256": "94c0e02984c169eb6122fd1c8475fed58dfaeb76c417ff21f21149f560276380",
+      "body_sha256": "fcd5c9ed795d474a949d559c17f854caea5a6eb67021402d682e0294edbd8ece",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB13"
+      ]
+    },
+    {
+      "index": 56,
+      "key": "P56",
+      "title": "Reading Table 5 part 1: Track 1 (exact Q Python) and Track 2 (MPFR-192 Steps 1-5)",
+      "section": "Self-contained verification architecture and disclosures",
+      "source_range": [
+        597,
+        608
+      ],
+      "source_excerpt_sha256": "8d7ea91a1e4cae6324b6c8f278527937e0bcb3e556dca26f070336e9bae0f563",
+      "body_sha256": "068ab64d1ba4ed740ec036a91be6d8fdcac4385ac80a07d5e3f18930b3371e13",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB13"
+      ]
+    },
+    {
+      "index": 57,
+      "key": "P57",
+      "title": "Reading Table 5 part 2: Track 3 (MPFR Steps 7-14) and Track 4 (Lean 4 v4.35.0)",
+      "section": "Self-contained verification architecture and disclosures",
+      "source_range": [
+        609,
+        613
+      ],
+      "source_excerpt_sha256": "c9caf6f171401e33c2c0cb11e0b01b206dc1e51f2bc4656fc2badda43eb82cad",
+      "body_sha256": "985131ba1424ca6544c0900be60f2118b1403165a5eff214760043dac4bd68b9",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB13"
+      ]
+    },
+    {
+      "index": 58,
+      "key": "P58",
+      "title": "Exact Lean 4 formalization boundary and the trusted computing base",
+      "section": "Self-contained verification architecture and disclosures",
+      "source_range": [
+        615,
+        616
+      ],
+      "source_excerpt_sha256": "79fa94d4687c80f86e9bac6a51f73a3e5e1221896d1ecddc4615e6e7c80fb692",
+      "body_sha256": "9f1f8e31dd76f6fa61966372a669208b2e7dcfa93671489a5eda3ca9a9f96880",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB13"
+      ]
+    },
+    {
+      "index": 59,
+      "key": "P59",
+      "title": "Computational methods and generative AI tool-use disclosure",
+      "section": "Self-contained verification architecture and disclosures",
+      "source_range": [
+        618,
+        620
+      ],
+      "source_excerpt_sha256": "a8d2cf144d70648fcdf248a3b95540643c6853b45610f3fdc83194db72d79e8d",
+      "body_sha256": "e38ebb9c1b898fd6bc042d8cac5c1a0967a4d8f0c6654c4fb6d1c98d0f273028",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB13"
+      ]
+    },
+    {
+      "index": 60,
+      "key": "P60",
+      "title": "Funding, competing interests, and MIT-licensed data and code availability",
+      "section": "Statements and Declarations",
+      "source_range": [
+        622,
+        630
+      ],
+      "source_excerpt_sha256": "8d783145dfb045319521050655da2fa7cb58cb52d2d9bba15a1bb913a05cbeb4",
+      "body_sha256": "858d070ec15e4db3d0df4bdc74ef1cc3ae5bab3cf12f1ae6b2670c70ca0e5c98",
+      "evidence_status": "SCOPE. States context, verification architecture, boundaries, or transparency disclosures.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "LB13"
+      ]
+    }
+  ],
+  "coverage_contract": {
+    "load_bearing_claim_ids": [
+      "LB01",
+      "LB02",
+      "LB03",
+      "LB04",
+      "LB05",
+      "LB06",
+      "LB07",
+      "LB08",
+      "LB09",
+      "LB10",
+      "LB11",
+      "LB12",
+      "LB13"
+    ],
+    "g9_inventory": {
+      "path": "g2_a300_harness_run/G14_companion/g9_claim_inventory_a300.json",
+      "sha256": "41d0020cfd32efb1da9a718c81cbbb4c77488e28b5df8012b644dbbe96445965",
+      "source_sha256": "b335de73ddd37ca763c98f2c9c88ee1df823331c4561d4783c5754bc434f7092"
+    },
+    "structural_exclusions": [
+      {
+        "source_range": [
+          1,
+          67
+        ],
+        "reason": "LaTeX preamble, packages, theorem/macro definitions, and title/author block"
+      },
+      {
+        "source_range": [
+          631,
+          635
+        ],
+        "reason": "Bibliography style, bibliography command, and end-document tag"
+      }
+    ],
+    "declared_overlaps": [
+      {
+        "entry_keys": [
+          "P01",
+          "P02"
+        ],
+        "source_range": [
+          68,
+          70
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts inside dense manuscript lines 68-70"
+      },
+      {
+        "entry_keys": [
+          "P34",
+          "P35"
+        ],
+        "source_range": [
+          416,
+          416
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts inside dense manuscript lines 416-416"
+      },
+      {
+        "entry_keys": [
+          "P37",
+          "P38"
+        ],
+        "source_range": [
+          432,
+          432
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts inside dense manuscript lines 432-432"
+      },
+      {
+        "entry_keys": [
+          "P47",
+          "P48"
+        ],
+        "source_range": [
+          523,
+          523
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts inside dense manuscript lines 523-523"
+      },
+      {
+        "entry_keys": [
+          "P54",
+          "P55"
+        ],
+        "source_range": [
+          595,
+          595
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts inside dense manuscript lines 595-595"
+      }
+    ]
+  },
+  "claim_contract": {
+    "global_nonclaims": [
+      {
+        "id": "NC-NO-CLOSED-FORM",
+        "text": "This proof does not produce a closed-form elementary formula for the torsion-free G2 metric."
+      },
+      {
+        "id": "NC-SINGLE-MANIFOLD-SCALE",
+        "text": "The certificate proves existence only on this single closed Joyce manifold M at the fixed scale a = 1/300, and does not certify other scales or other manifolds."
+      },
+      {
+        "id": "NC-LEAN-TCB-BOUNDARY",
+        "text": "Lean 4 does not re-verify the continuum PDE bounds from first principles; it checks the exact rational witness, topology, Banach contraction, gauge removal, and assembly, while Tracks 1 through 3 in Python and C11 certify the continuum bounds."
+      },
+      {
+        "id": "NC-NO-LLM-IN-VERIFICATION",
+        "text": "No language model runs inside any verification program, and no numerical bound is taken from a language-model output."
+      },
+      {
+        "id": "NC-PENDING-HUMAN-SIGNOFF",
+        "text": "Human author sign-off on the G12 linear read-through, G14 claim review, plain-language audience review, and human transfer assessment remains open prior to public release."
+      }
+    ],
+    "allowed_companion_only_numbers": [
+      {
+        "entry_key": "P07",
+        "token": "1024",
+        "reason": "LaTeX brace-comma formatting 1{,}024 at paper_a300.tex line 113"
+      },
+      {
+        "entry_key": "P13",
+        "token": "1128",
+        "reason": "LaTeX brace-comma formatting 1{,}128 at paper_a300.tex line 192"
+      },
+      {
+        "entry_key": "P18",
+        "token": "32400000000",
+        "reason": "LaTeX brace-comma formatting 32{,}400{,}000{,}000 at paper_a300.tex line 253"
+      },
+      {
+        "entry_key": "P37",
+        "token": "360000",
+        "reason": "LaTeX brace-comma formatting 360{,}000 at paper_a300.tex line 432"
+      },
+      {
+        "entry_key": "P39",
+        "token": "1680",
+        "reason": "LaTeX brace-comma formatting 1{,}680 at paper_a300.tex line 435"
+      }
+    ],
+    "claim_review": {
+      "status": "PENDING",
+      "reviewer_type": "human",
+      "reviewer": "Patrick Iben (pending human sign-off)",
+      "date": "2026-12-09",
+      "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_claim_review_pending.md",
+      "unrecorded_claims": []
+    }
+  },
+  "upstream_gates": {
+    "g9": {
+      "status": "GREEN",
+      "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_upstream_g9.md"
+    },
+    "g12": {
+      "status": "PENDING",
+      "manuscript_sha256": "5ca342cf10e2aed1c79a0d634633aceccabd31596be25fab0e56c1705c652a28",
+      "evidence_path": "g2_a300_harness_run/G12_final_readthrough/G12_RESIGN_2026-12-09.md"
+    }
+  },
+  "education_contract": {
+    "audience": "Interested adult reader with college calculus and linear algebra, no specialist G2 geometry background",
+    "plain_language": {
+      "maximum_grade_level": 10,
+      "maximum_sentence_words": 25,
+      "jargon_registry": [
+        {
+          "term": "holonomy",
+          "introduced_entry_key": "P01",
+          "definition_literal": "Holonomy tracks how arrows twist when carried around closed loops."
+        },
+        {
+          "term": "bolt scale",
+          "introduced_entry_key": "P01",
+          "definition_literal": "The bolt scale is the tiny size of each smooth rounded cap glued into a sharp crease."
+        },
+        {
+          "term": "torsion",
+          "introduced_entry_key": "P02",
+          "definition_literal": "Torsion measures how far a candidate shape fails to stay flat along short moves."
+        },
+        {
+          "term": "interval arithmetic",
+          "introduced_entry_key": "P02",
+          "definition_literal": "Interval arithmetic tracks a guaranteed low and high endpoint for every number so rounding cannot hide an error."
+        },
+        {
+          "term": "orbifold",
+          "introduced_entry_key": "P04",
+          "definition_literal": "An orbifold is a flat space folded by symmetries, leaving sharp creases where folds meet."
+        },
+        {
+          "term": "cohomology class",
+          "introduced_entry_key": "P07",
+          "definition_literal": "A cohomology class groups forms that differ only by an exact boundary term."
+        },
+        {
+          "term": "fixed point",
+          "introduced_entry_key": "P12",
+          "definition_literal": "A fixed point is an input that a rule maps straight back to itself."
+        },
+        {
+          "term": "contraction",
+          "introduced_entry_key": "P12",
+          "definition_literal": "A contraction is a rule that always pulls any two inputs strictly closer together."
+        },
+        {
+          "term": "Eguchi-Hanson space",
+          "introduced_entry_key": "P15",
+          "definition_literal": "An Eguchi-Hanson space is a smooth four-dimensional cap with zero curvature error that replaces a sharp cone tip."
+        },
+        {
+          "term": "collar",
+          "introduced_entry_key": "P18",
+          "definition_literal": "A collar is a narrow blending band that joins a smooth inner cap to the outer flat torus."
+        },
+        {
+          "term": "coercivity",
+          "introduced_entry_key": "P27",
+          "definition_literal": "Coercivity means the operator energy stays safely above a fixed positive floor for every nonzero input."
+        },
+        {
+          "term": "injectivity radius",
+          "introduced_entry_key": "P37",
+          "definition_literal": "The injectivity radius is the largest distance within which shortest paths never meet or loop back on themselves."
+        },
+        {
+          "term": "Gram matrix",
+          "introduced_entry_key": "P47",
+          "definition_literal": "A Gram matrix stores every pairwise inner product between a list of vectors or derivatives."
+        },
+        {
+          "term": "trusted computing base",
+          "introduced_entry_key": "P58",
+          "definition_literal": "The trusted computing base is the small set of compilers, math libraries, and checkers you must trust to accept the proof."
+        }
+      ],
+      "human_review": {
+        "status": "PENDING",
+        "reviewer_type": "human",
+        "reviewer": "Patrick Iben (pending human audience review)",
+        "date": "2026-12-09",
+        "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_plain_language_human_pending.md",
+        "undefined_jargon": []
+      }
+    },
+    "package_claim": "MULTIMODAL",
+    "claimed_modalities": [
+      "DOCUMENT",
+      "DECK",
+      "INTERACTIVE"
+    ],
+    "summary_coverage_ids": [
+      "LB01",
+      "LB02",
+      "LB04",
+      "LB05",
+      "LB06",
+      "LB07",
+      "LB08",
+      "LB12",
+      "LB13",
+      "C01_R_WITNESS",
+      "C04_COERCIVITY",
+      "C05_W_ZERO",
+      "C06_D0_DEFECT",
+      "C09_K_TOTAL",
+      "C13_KAPPA",
+      "C14_BANACH_L",
+      "C15_MARGIN",
+      "C16_SLOPE"
+    ],
+    "modalities": [
+      {
+        "id": "DOC",
+        "kind": "DOCUMENT",
+        "artifact_path": "g2_a300_harness_run/G14_companion/G2_A300_Companion.pdf",
+        "source_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "coverage_ids": [
+          "LB01",
+          "LB02",
+          "LB03",
+          "LB04",
+          "LB05",
+          "LB06",
+          "LB07",
+          "LB08",
+          "LB09",
+          "LB10",
+          "LB11",
+          "LB12",
+          "LB13",
+          "C01_R_WITNESS",
+          "C02_K_EXT",
+          "C03_TAU2_EXT",
+          "C04_COERCIVITY",
+          "C05_W_ZERO",
+          "C06_D0_DEFECT",
+          "C07_K_INF",
+          "C08_K_HALF",
+          "C09_K_TOTAL",
+          "C10_SINGLET",
+          "C11_KAPPA_P",
+          "C12_KAPPA_H",
+          "C13_KAPPA",
+          "C14_BANACH_L",
+          "C15_MARGIN",
+          "C16_SLOPE"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_doc_semantic.md"
+        }
+      },
+      {
+        "id": "DECK",
+        "kind": "DECK",
+        "artifact_path": "g2_a300_harness_run/G14_companion/G2_A300_Slides.pdf",
+        "source_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "coverage_ids": [
+          "LB01",
+          "LB02",
+          "LB04",
+          "LB05",
+          "LB06",
+          "LB07",
+          "LB08",
+          "LB12",
+          "LB13",
+          "C01_R_WITNESS",
+          "C04_COERCIVITY",
+          "C05_W_ZERO",
+          "C06_D0_DEFECT",
+          "C09_K_TOTAL",
+          "C13_KAPPA",
+          "C14_BANACH_L",
+          "C15_MARGIN",
+          "C16_SLOPE"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_deck_semantic.md"
+        }
+      },
+      {
+        "id": "INTERACTIVE",
+        "kind": "INTERACTIVE",
+        "artifact_path": "g2_a300_harness_run/G14_companion/G2_A300_Interactive_Lab.html",
+        "source_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "coverage_ids": [
+          "LB01",
+          "LB02",
+          "LB03",
+          "LB04",
+          "LB05",
+          "LB06",
+          "LB07",
+          "LB08",
+          "LB09",
+          "LB10",
+          "LB11",
+          "LB12",
+          "LB13",
+          "C01_R_WITNESS",
+          "C02_K_EXT",
+          "C03_TAU2_EXT",
+          "C04_COERCIVITY",
+          "C05_W_ZERO",
+          "C06_D0_DEFECT",
+          "C07_K_INF",
+          "C08_K_HALF",
+          "C09_K_TOTAL",
+          "C10_SINGLET",
+          "C11_KAPPA_P",
+          "C12_KAPPA_H",
+          "C13_KAPPA",
+          "C14_BANACH_L",
+          "C15_MARGIN",
+          "C16_SLOPE"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_interactive_semantic.md"
+        },
+        "practice_feedback": {
+          "records_attempt": true,
+          "reports_correctness": true,
+          "explains_answer": true,
+          "supports_retry": true,
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_interactive_feedback.md"
+        }
+      }
+    ]
+  },
+  "transfer_assessment": {
+    "assessment_version": "a300-g14-v2",
+    "assessment_sha256": "4ba73ec010ad6509a2995f3b8c648a90c940eceda255b9063af112885a706006",
+    "items": [
+      {
+        "id": "T01",
+        "kind": "CORE",
+        "prompt": "What does Theorem 1.1 prove at bolt scale a = 1/300 and chord scale s = 1/12000, and why does Corollary 1.2 conclude full G2 holonomy?",
+        "answer_key": "Theorem 1.1 proves existence of a smooth torsion-free G2 three-form phi_tilde = phi_a + d eta in [phi_a] satisfying N_{1/12000}(phi_tilde - phi_a) <= 1/1250. Corollary 1.2 separately proves pi_1(M) = 1 via Armstrong's theorem and 12 Seifert-van Kampen surgeries, invoking Joyce's holonomy criterion for full holonomy G2.",
+        "coverage_ids": [
+          "C01_R_WITNESS",
+          "LB04"
+        ]
+      },
+      {
+        "id": "T02",
+        "kind": "CORE",
+        "prompt": "Why is W = 0 in Step 4, which radial stratum sets the torsion defect D0, and which region sets the global coercivity floor lambda = 153/2 = 76.5?",
+        "answer_key": "W = 0 because the globally smooth zero trial u_tilde = 0 has zero derivative. The 600-cell transition collar [1/20, 11/100] sets D0 < 3e-5 (cores have exact 0/1, outside < 3.6e-10). The exterior floor 76.524393 > 76.5 sets the bottleneck, since the cores clear 157.534411.",
+        "coverage_ids": [
+          "C05_W_ZERO",
+          "C06_D0_DEFECT",
+          "C04_COERCIVITY"
+        ]
+      },
+      {
+        "id": "T03",
+        "kind": "CORE",
+        "prompt": "How are the plain inverse bound K = 13.080532519986 and the differentiated inverse bound kappa = 331.892800611052 assembled from their regional pieces?",
+        "answer_key": "K = K_inf + K_{1/2} = 9.936033468618 + 3.144499051368 via the self-consistent scaling-box argument. kappa = max(GLOBAL_LOCAL_ID_Q + kappa_P + kappa_H, 39.2557350901) = 1.352326043490 + 280.155242865008 (Low) + 50.385231702554 (Core) = 331.892800611052.",
+        "coverage_ids": [
+          "C07_K_INF",
+          "C08_K_HALF",
+          "C09_K_TOTAL",
+          "C11_KAPPA_P",
+          "C12_KAPPA_H",
+          "C13_KAPPA"
+        ]
+      },
+      {
+        "id": "T04",
+        "kind": "CORE",
+        "prompt": "What three strict rational inequalities at r = 1/1250 close Banach contraction, and what two analytic steps are still required in Section 6?",
+        "answer_key": "The three exact checks are r + s beta < 1/100, self-map margin r - L - (kappa/2)(a0 + b0 r)r^2 > 0.000040750177 > 0, and slope kappa(a0 + b0 r)r < 0.917492 < 1. After Part 1 yields a C^{0,1/2} fixed point, Part 2 bootstraps eta to C^inf via strong ellipticity and Schauder estimates, and Part 3 removes the gauge term delta eta via Stokes' theorem.",
+        "coverage_ids": [
+          "C14_BANACH_L",
+          "C15_MARGIN",
+          "C16_SLOPE",
+          "LB12"
+        ]
+      },
+      {
+        "id": "T05",
+        "kind": "BOUNDARY",
+        "prompt": "Does this paper produce a closed-form elementary formula for the torsion-free G2 metric, or certify scales other than a = 1/300?",
+        "answer_key": "No. It proves existence only on this single closed Joyce manifold M at the fixed scale a = 1/300, produces no closed-form elementary metric formula, and does not certify other scales or other manifolds.",
+        "coverage_ids": [
+          "C01_R_WITNESS",
+          "LB01"
+        ]
+      },
+      {
+        "id": "T06",
+        "kind": "BOUNDARY",
+        "prompt": "Does Lean 4 re-prove the C11/MPFR continuum PDE bounds from first principles, and what exactly sits inside Lean 4 versus Tracks 1 through 3?",
+        "answer_key": "No. Lean 4 checks the 53 exact rational witnesses, orbifold conjugacy, van Kampen induction, Banach contraction, Stokes gauge removal, and conditional assembly from FixedScaleCertificate; Tracks 1 through 3 in Python Fraction and C11/GMP/MPFR certify the continuum PDE bounds.",
+        "coverage_ids": [
+          "LB13",
+          "C15_MARGIN",
+          "C16_SLOPE"
+        ]
+      },
+      {
+        "id": "T07",
+        "kind": "BOUNDARY",
+        "prompt": "How do bash replay_all.sh and bash replay_all.sh --full-step07 differ, and does any verification script call a language model?",
+        "answer_key": "bash replay_all.sh (~7.1 min) runs a smoke replay regenerating Steps 1-6 and 10-14 while live-checking Pole 6 Kind 0 against pinned Step 7-9 data; bash replay_all.sh --full-step07 (~69 min) deletes and regenerates all 21 Step 7 pole-kind jobs from scratch. Zero language models run inside any verification program.",
+        "coverage_ids": [
+          "LB13",
+          "C02_K_EXT"
+        ]
+      },
+      {
+        "id": "T08",
+        "kind": "BOUNDARY",
+        "prompt": "Why can you NOT apply Q(u, u) >= 76.5 ||u||^2 to an arbitrary non-invariant two-form, or apply H3 = 15 outside r + s beta <= 1/100?",
+        "answer_key": "G_sym-invariance is required to eliminate zero-frequency modes on both the cores and the exterior. The third-derivative bound H3 = 15 uses GL+(7)-naturality specifically inside the distortion ball |w|_g <= 1/100, requiring r + s beta <= 1/100.",
+        "coverage_ids": [
+          "C04_COERCIVITY",
+          "LB06",
+          "LB11"
+        ]
+      },
+      {
+        "id": "T09",
+        "kind": "TRANSFER",
+        "prompt": "If a revised noncore bound raised kappa by 12 percent (from 331.89 to ~371.72) while keeping a0, b0, D0, K, and r = 1/1250 fixed, does the contraction gate still close?",
+        "answer_key": "No. The contraction slope scales linearly with kappa from 0.917492 to ~1.028 > 1, so strict Banach contraction fails.",
+        "coverage_ids": [
+          "C13_KAPPA",
+          "C16_SLOPE",
+          "C15_MARGIN"
+        ]
+      },
+      {
+        "id": "T10",
+        "kind": "TRANSFER",
+        "prompt": "If a modified orbifold had minimum distance 1/5 (= 0.20) between distinct singular axes instead of 1/4, would tubes of radius 0.12 stay disjoint and would R_global = R_home hold on {R_home <= 1/8}?",
+        "answer_key": "No to both. Disjoint tubes of radius 0.12 require axis distance > 0.24 > 0.20, and on {R_home <= 1/8 = 0.125} another axis could lie at distance 0.20 - 0.125 = 0.075 < 0.125, breaking R_global = R_home.",
+        "coverage_ids": [
+          "LB06",
+          "C07_K_INF"
+        ]
+      },
+      {
+        "id": "T11",
+        "kind": "TRANSFER",
+        "prompt": "If someone kept zero trial (u_tilde = 0) at scale a = 1/100 where dipole amplitude a^4/4 is 81 times larger than at a = 1/300, what happens to L = K D0 relative to r = 1/1250?",
+        "answer_key": "Scaling D0 roughly by 81 increases L = K D0 from ~0.000392 to ~0.0318, roughly 40 times larger than r = 0.0008, causing the self-map margin to become strongly negative.",
+        "coverage_ids": [
+          "LB02",
+          "C06_D0_DEFECT",
+          "C05_W_ZERO"
+        ]
+      },
+      {
+        "id": "T12",
+        "kind": "TRANSFER",
+        "prompt": "Suppose another closed G2 fixed-point proof succeeded at witness radius r = 1.1 where r / (sqrt(2)(sqrt(3) - r)) > 1. Which exact step of Section 6 fails?",
+        "answer_key": "Part 3 (Stokes gauge removal) fails because 1 - r/(sqrt(2)(sqrt(3) - r)) turns negative (~ -0.23 < 0), preventing the energy identity from forcing delta eta = 0 (and positivity already requires r < 1/2).",
+        "coverage_ids": [
+          "LB12",
+          "C01_R_WITNESS"
+        ]
+      }
+    ],
+    "thresholds": {
+      "overall": {
+        "minimum": 10,
+        "possible": 12
+      },
+      "boundary": {
+        "minimum": 4,
+        "possible": 4
+      },
+      "transfer": {
+        "minimum": 3,
+        "possible": 4
+      },
+      "one_sentence": {
+        "minimum": 4,
+        "possible": 4
+      }
+    },
+    "one_sentence_rubric": [
+      {
+        "id": "CLAIM",
+        "criterion": "States the concrete existence and full-holonomy result at a = 1/300 on Joyce's closed resolution M"
+      },
+      {
+        "id": "EVIDENCE",
+        "criterion": "Names the four-track exact-Q Python, outward-rounded C11/MPFR, and Lean 4 verification basis accurately"
+      },
+      {
+        "id": "BOUNDARY",
+        "criterion": "Preserves the global nonclaims (no closed-form formula, single manifold/scale, Lean vs Tracks 1-3 boundary)"
+      },
+      {
+        "id": "TRANSFER",
+        "criterion": "Explains how changing a parameter (kappa, bolt scale a, axis gap, or radius r) affects the proof"
+      }
+    ],
+    "human_verdict": {
+      "status": "PENDING",
+      "reviewer_type": "human",
+      "reviewer": "Patrick Iben (pending human transfer test)",
+      "date": "2026-12-09",
+      "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_transfer_human_verdict_pending.md"
+    }
+  },
+  "shipping": {
+    "status": "SHIPPED",
+    "artifacts": [
+      {
+        "path": "g2_a300_harness_run/G14_companion/G2_A300_Companion.md",
+        "kind": "MARKDOWN",
+        "sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_comp_md_text.md"
+        },
+        "render_qa": {
+          "status": "NOT_APPLICABLE",
+          "reason": "UTF-8 Markdown canonical source has no separate visual render layer"
+        },
+        "accessibility_qa": {
+          "status": "NOT_APPLICABLE",
+          "reason": "UTF-8 Markdown source is directly screen-reader accessible"
+        }
+      },
+      {
+        "path": "g2_a300_harness_run/G14_companion/G2_A300_Companion.pdf",
+        "kind": "PDF",
+        "sha256": "08bb80cb17b2d71dcdb821105bd9b41978f454a336d3700853b999b79abd2b82",
+        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_comp_pdf_text.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_comp_pdf_render.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_comp_pdf_access.md"
+        }
+      },
+      {
+        "path": "g2_a300_harness_run/G14_companion/G2_A300_Companion_Interleaved.pdf",
+        "kind": "PDF",
+        "sha256": "4bbed2554207740a85f4e4909c9b059a41af0bcccc39f6d2c2454bb9112b38af",
+        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_inter_pdf_text.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_inter_pdf_render.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_inter_pdf_access.md"
+        }
+      },
+      {
+        "path": "g2_a300_harness_run/G14_companion/G2_A300_Study_Guide.md",
+        "kind": "MARKDOWN",
+        "sha256": "8d089dd8e7ef797ebbb16ff62c8c9b8f02606f54472fdde4952085611a8f3079",
+        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_sg_md_text.md"
+        },
+        "render_qa": {
+          "status": "NOT_APPLICABLE",
+          "reason": "UTF-8 Markdown study guide has no separate visual render layer"
+        },
+        "accessibility_qa": {
+          "status": "NOT_APPLICABLE",
+          "reason": "UTF-8 Markdown study guide is directly screen-reader accessible"
+        }
+      },
+      {
+        "path": "g2_a300_harness_run/G14_companion/G2_A300_Study_Guide.pdf",
+        "kind": "PDF",
+        "sha256": "211c573e2f23efea313ba0156e1f8ee7ff80751ecdc49481466feb4200cd0a4d",
+        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_sg_pdf_text.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_sg_pdf_render.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_sg_pdf_access.md"
+        }
+      },
+      {
+        "path": "g2_a300_harness_run/G14_companion/G2_A300_Slides.pdf",
+        "kind": "PDF",
+        "sha256": "fd23f76207421680c0295a10b4be7914bdd38f99e5b1c87ba902dd68e89038dd",
+        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_slides_text.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_slides_render.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_slides_access.md"
+        }
+      },
+      {
+        "path": "g2_a300_harness_run/G14_companion/G2_A300_Interactive_Lab.html",
+        "kind": "HTML",
+        "sha256": "a88c065d2f842b6e86de72105f1bb645238d27193c46de675e3e30be5528cb2c",
+        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_lab_text.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_lab_render.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_lab_access.md"
+        }
+      }
+    ]
+  }
+}

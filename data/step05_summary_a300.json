@@ -1,0 +1,33 @@
+{
+  "scale": "1/300",
+  "s_chord": "1/12000",
+  "archived_receipts_used": 0,
+  "K_inf_q": "4968016734309/500000000000",
+  "K_half_q": "393062381421/125000000000",
+  "K_total_q": "6540266259993/500000000000",
+  "K_inf_dec": "9.936033468619",
+  "K_half_dec": "3.144499051369",
+  "K_total_dec": "13.080532519987",
+  "primitive_and_scalar": {
+    "A_0125_ceil": "2.266380204171",
+    "U_005_ceil": "2.453290138590",
+    "U_orb_ceil": "4.598734433853",
+    "Q0_max_ceil": "0.000073568169122",
+    "Q1_max_ceil": "4.119810638040455"
+  },
+  "regional_bounds_at_box": {
+    "T_face_ceil": "0.547339503623269",
+    "axial_all_ceil": "5.820106161639666",
+    "pos_ang_src_ceil": "0.859404388437",
+    "pos_ang_T_ceil": "0.136130051926",
+    "worst_bolt_cell": 2,
+    "pt_bolt_ceil": "9.936033467718095",
+    "pt_annulus_ceil": "9.597110462603568",
+    "pt_noncore_ceil": "7.135430109811795",
+    "pair_core_ceil": "3.144499050683868",
+    "pair_noncore_ceil": "0.590279745902467",
+    "pt_margin_floor": "0.000000000899905",
+    "pair_margin_floor": "0.000000000684132"
+  },
+  "banach_linear_correction_L_ceil": "0.000392253167895"
+}

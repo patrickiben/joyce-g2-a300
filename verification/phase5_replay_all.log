@@ -1,0 +1,225 @@
+=== Clean-Room Joyce G_2 Existence Proof at a = 1/300: Unified 4-Track Verification ===
+Root: <REPO_ROOT> (full_step07=0, threads=12)
+SHA256_MANIFEST_A300=PASS (112/112 tracked repository files verified)
+=== Clean-Room a = 1/300 Phase 1 + Phase 2 + Phase 3 + Phase 4 Verification Replay ===
+Root: <TMP_VERIFY_DIR>/repo (full_step07=0, threads=12)
+=== Clean-Room a = 1/300 Phase 1 + Phase 2 + Phase 3 End-to-End Verification Replay ===
+Root: <TMP_VERIFY_DIR>/repo
+=== Clean-Room a = 1/300 Phase 1 + Phase 2 End-to-End Verification Replay ===
+Root: <TMP_VERIFY_DIR>/repo
+=== Clean-Room a = 1/300 Phase 1 Verification Replay ===
+Root: <TMP_VERIFY_DIR>/repo
+AST_PURITY=PASS (3 Python scripts: 0 bare assert, 0 float literal, 0 float() call)
+=== Track 1A: Clean-Room Exact-Q Topology, Bolt Extensions & G2 Exterior Identities (a = 1/300) ===
+  [PROVED in Q] Joyce (10)-(12) affine conjugacy, 12 Gamma-orbits of size 4, & 48 axes min separation^2 = 1/16.
+  [PROVED in Q] Prop. 2.3 SO(4) bolt lift & Prop. 2.4 all 24 (family, Gamma) smooth bolt lifts exact.
+  [PROVED in Q] L^T L = 3 I_7, Stokes 2:1, 28-covector Sym^2 symbol, pot & D_pot^* D_pot spec {4/3,8/9^3,2/9^6}, collar .json==.dat.
+TRACK_1A_EXACT_Q=PASS
+=== [A] STEP 1 EXACT 35x35 LIE-ALGEBRA TAYLOR GRAM & NONLINEAR CONSTANTS ===
+  [PROVED in Q] Full 35x35 G2 Taylor Gram identities: G^(2)=(46/81)Pi_1+(35/9)Pi_7+(107/9)Pi_27, G^(3)=(16144/729)Pi_1+(1306/27)Pi_7+(4618/27)Pi_27.
+  [PROVED in Q] Exact Step 1 constants at a=1/300, s=1/12000: c^2 > 107/9, GL^+(7) k^13 bound < 15, and exact a_0, b_0, r_max.
+
+=== [B] STEP 2 EXACT CHART PULLBACKS, QUATERNIONS, METRIC MAP & TORSION ===
+  [PROVED in Q] All 3 chart matrices J_alpha, J_beta, J_gamma in O(7) (det=-1) satisfy J^* phi_canon == phi_local.
+  [PROVED in Q] Pinned 4x4 integer triple satisfies J_i^T = -J_i, J_i^2 = -I_4, J_i J_j = -J_k.
+  [PROVED in Q] G2 metric map: F F^T spec {2 (x27), 6 (x7), 9 (x1)}; D^T D spec {0, 4/9, 2}; diag row^2 = 16/9 -> L_1<=sqrt(2), L_2<=5, L_3<=20*sqrt(2).
+  [PROVED in Q] Exterior torsion identity: <e^i ^ beta, phi_0> = 0 and sum_i |e^i ^ beta|^2 = 5 |beta|^2 on all of Lambda^2_14.
+  [PROVED in Q] Closed G2 directional transport: |iota_V(*phi_0)|^2 = 4|V|^2, *(iota_V(*phi_0)) = -V^b ^ phi_0 -> |nabla_X phi| = |iota_X tau| <= |tau||X|.
+
+=== [C] STEP 3 EXACT WEAK-FORM IDENTITY, STURM 63 MINORS, STABILIZER & HARDY ===
+  [PROVED in Q] Step 3 weak form: -*DTheta + (3/2) B^T B == I + B^T B - (1/3) phi phi^T (35x35 exact).
+  [PROVED in Q[t,t^-1]] EH Cartan curvature: Ricci = 0 on 1-forms, 0 on Lambda^2_+, (1-t^2)*diag(-16,8,8) on Lambda^2_-.
+  [PROVED in Q via Exact Sturm] All 63 Sylvester leading minors > 0 on (0,1): {0: (3, 3), 1: (12, 16), 2: (22, 44)} (ZERO SymPy!).
+  [PROVED in Q via Exact Sturm] All 71 Step 5 positive-angular Kind-2 spin barrier minors (j=0..4, incl. j=1 q=16/3) > 0 on (0,1).
+  [PROVED in Q] Stabilizer zero-mode exclusion verified across all 3 families (alpha, beta, gamma).
+  [PROVED in Q] Step 3 radial Hardy super-solutions at a=1/300 (b=1/20 & b=3/100): L_0 v = -48x/b^6, L U = -8*gamma*(1+x, sqrt(2F)), U'(b) >= 0.
+  [PROVED in Q] Two-form Weitzenbock charge: |T|_F^2 = 8(sum t^2)^2 + 2 sum t^4 <= 10, so |<R_2 u,u>| <= sqrt(5/2)|Rm|_HS |u|^2.
+
+ALL STEPS 1, 2, AND 3 EXACT-RATIONAL (ZERO-FLOAT, ZERO-SYMPY) PROOFS PASSED!
+TEST_MPFR_JET3_JET4=PASS (all 10 exact interval & endpoint jet3/jet4 tests certified!)
+[Step 2 Clean-Room MPFR-192, a=1/300, 602 cells, 11.793s]
+  max |phi-phi0|_0 <= 0.000019871770383352 | max |Dphi|_0 <= 0.001954568044036 | max |D^2phi|_0 <= 0.554501438587
+  K_EXT_ALL        <= 1.000013248197944 (worst collar cell 0)
+  K_FAR            <= 1.000000689206201 (DELTA_FAR <= 0.000001033807875598)
+  GAMMA_EXT_ALL    <= 0.002764432989160 (worst collar cell 0)
+  RM_EXT_ALL       <= 1.358309473436988 (worst collar cell 151)
+  TAU2_EXT_ALL     <= 0.000000000899253361 (worst collar cell 457)
+STEP2_CLEANROOM_A300=CERTIFIED
+STEP2_CONTIGUITY=PASS (602 contiguous closed cells covering [1/20, 8] with zero gaps)
+[Step 1 Taylor MPFR-192, a=1/300, 0.0003s]
+  c <= 3.448026810929534 < 3.448027 | H3_GL7 <= 14.274648431857531 < 15 | |tau|_g <= 0.000029987553435 < 0.000030
+[Step 3 Coercivity & Energy MPFR-192, a=1/300]
+  core_floor >= 157.534411158170478 | ext_floor >= 76.524393163501047 > 76.5 (CERTIFIED!)
+  V_cell <= 0.007813224539622 | V_quot <= 0.125001142836883
+  Cor 3.3(a): sqrtQ <= 0.088392446168504 | ||u||_2 <= 0.010106119636790 | ||du||_2 <= 0.088392446168677 | ||grad_ext||_2 <= 0.089624631225290
+  Cor 3.3(b): sqrtQ <= 0.040422788958072 | ||u||_2 <= 0.004621634075883 | ||u||_1 <= 0.001634001867149
+STEP1_AND_STEP3_CLEANROOM_A300=CERTIFIED
+ALL_PHASE1_A300_CLEANROOM_CHECKS_PASSED=TRUE
+PHASE2_AST_PURITY=PASS (4 Python scripts: 0 bare assert, 0 float, 0 CAS import)
+=== Phase 2 / Step 4: Exact-Q Torsion Decomposition & Zero-Trial Identities (a = 1/300) ===
+  [PROVED in Q] Exact Theta(phi_rad) spherical formula & zero-cancellation radial torsion identity.
+  [PROVED in Q] Exact linearized torsion PDE (all 392 fields) & harmonic-solenoidal vanishing (all 16 harmonic cubics).
+  [PROVED in Q] SU(2)_R S^3-transitivity, exact T_chi(R) norm, ||C_1||_op = sqrt(7), W_4 W_4^* = 5 I_21, & Ewald tail identity.
+STEP4_EXACT_Q_IDENTITIES=PASS
+[Step 4 Clean-Room Zero-Trial MPFR-192, a=1/300, 11.517s]
+  Trial two-form:  u_tilde === 0 in C^inf_inv(M, E) (0 seams, 0 premises)
+  W = N_s(du_tilde) == 0/1 (exact)
+  Stratum Core       [1/300, 1/20]   : |tau|_g == 0
+  Stratum Collar     [1/20, 11/100]  : |tau|_g <= 0.000029987553435 (worst cell 457)
+  Stratum Outer Tube [11/100, 3/25]  : |tau|_g <= 0.000000000357554
+  Stratum Far Ext    [3/25, 1/2]     : |tau|_g <= 0.000000000309349
+  D0_cert            sup_M |tau|_g   <= 0.000029987553435 < 0.000030 (3/100000)
+STEP4_CLEANROOM_A300=CERTIFIED
+STEP4_CONTRACT_AUDIT=PASS (W=0/1, D0_CERT_Q=3748444179309/125000000000000000 <= 3/100000)
+ALL_PHASE1_AND_PHASE2_A300_CLEANROOM_CHECKS_PASSED=TRUE
+PHASE3_HYGIENE_AND_AST_PURITY=PASS (69 code files all < 800 lines, 5 exact-Q scripts, 0 __pycache__)
+[Step 5 Exact-Q Proofs, a=1/300, 2418 ms]
+  1. Distributional Hodge system (98 1-jets, 392 2-jets, B B^T=4I_7, S(S-3)(S-7)=0): PASS
+  2. EH commutator <=8 (1/F(l_cut)=130321/64785 < sqrt(7)), C^*S=0, 224 symbol tests: PASS
+  3. Core 3-form Weitzenbock R_3(R_3+16)(R_3-8)=0 (rk V=26, rk V^perp=9), spin barriers: PASS
+  4. Bernstein supersolutions on ALL OF [0,1]: H(y) leaves=(1,2), (1,0) leaves={'a': (2, 1, 1), 'b': (2, 1, 3)}: PASS
+  5. Annulus Kato barriers on [1/100, 1/8] (C=81/40, w>=619/640, B_core=1529975/1152, Poisson=47/3600): PASS
+  6. AST purity audit across 10 certified Python modules (0 floats, 0 assert, 0 CAS): PASS
+STEP5_EXACT_Q_IDENTITIES=PASS
+[Step 5 Exact-Q Proofs, a=1/300, 2420 ms]
+  1. Distributional Hodge system (98 1-jets, 392 2-jets, B B^T=4I_7, S(S-3)(S-7)=0): PASS
+  2. EH commutator <=8 (1/F(l_cut)=130321/64785 < sqrt(7)), C^*S=0, 224 symbol tests: PASS
+  3. Core 3-form Weitzenbock R_3(R_3+16)(R_3-8)=0 (rk V=26, rk V^perp=9), spin barriers: PASS
+  4. Bernstein supersolutions on ALL OF [0,1]: H(y) leaves=(1,2), (1,0) leaves={'a': (2, 1, 1), 'b': (2, 1, 3)}: PASS
+  5. Annulus Kato barriers on [1/100, 1/8] (C=81/40, w>=619/640, B_core=1529975/1152, Poisson=47/3600): PASS
+  6. AST purity audit across 10 certified Python modules (0 floats, 0 assert, 0 CAS): PASS
+STEP5_EXACT_Q_IDENTITIES=PASS
+[Step 5 Clean-Room MPFR-192, a=1/300, s=1/12000 | pre=5.025s, total=5.031s]
+  Primitive/Scalar: A_0125 <= 2.266380204171 | U_005 <= 2.453290138590 | U_orb <= 4.598734433853 | Q_0 <= 0.000073568169122 | Q_1 <= 4.119810638040455
+  Face/Axial:       T_face <= 0.547339503623269 | axial <= 5.820106161639666 | pos_ang=(0.859404388437 + 0.136130051926*T) | worst_cell=2
+  Point rows:       bolt <= 9.936033467718095 | annulus <= 9.597110462603568 | noncore <= 7.135430109811795 < K_inf = 9.936033468619 (margin >= 0.000000000899905)
+  Pair rows:        core <= 3.144499050683868 | noncore <= 0.590279745902467 < K_half = 3.144499051369 (margin >= 0.000000000684132)
+  Certified Plain Inverse: K = K_inf + K_half = 13.080532519987 (6540266259993/500000000000) | L = K * D_0 <= 0.000392253167895 < 0.00050
+STEP5_CLEANROOM_A300=CERTIFIED
+STEP5_CONTRACT_AUDIT=PASS (K_INF_Q=4968016734309/500000000000, K_HALF_Q=393062381421/125000000000, K_TOTAL_Q=6540266259993/500000000000, L=K*D0<=0.000392253168 < 1/2000)
+ALL_PHASE1_TO_PHASE3_A300_CLEANROOM_CHECKS_PASSED=TRUE
+PHASE4_HYGIENE_AND_AST_PURITY=PASS (69 code files all < 800 lines, 10 exact-Q modules, 0 __pycache__, 0 .npz)
+[Step 06 Exact-Q a=1/300] PASS in 6392 ms
+  G_FLAT_CAP_Q   = 1043397/100000
+  E_LOCAL_S_Q    = 24332479147/125000000000  E_LOCAL_15S_Q = 224611403811/500000000000
+  GLOBAL_ID_Q    = 135232604349/100000000000  HOLDER_COL_Q = 392557350901/10000000000
+  CORE_DIFF_PT_Q = 260469382567/125000000000  CORE_DIFF_PR_Q = 1478552364491/250000000000
+[Step 06 Exact-Q a=1/300] PASS in 6401 ms
+  G_FLAT_CAP_Q   = 1043397/100000
+  E_LOCAL_S_Q    = 24332479147/125000000000  E_LOCAL_15S_Q = 224611403811/500000000000
+  GLOBAL_ID_Q    = 135232604349/100000000000  HOLDER_COL_Q = 392557350901/10000000000
+  CORE_DIFF_PT_Q = 260469382567/125000000000  CORE_DIFF_PR_Q = 1478552364491/250000000000
+[Step 08 Exact-Q a=1/300] PASS in 39608 ms
+  Cartan Rm=48 dRm=112 | Q0=29 monomials | P3=67 monomials | 36 Gram LDL^T checks
+  Q2_POLE_CAP_Q  = 105783379870328039432933/5000000000000000000000
+  C3_CUBIC_CAP_Q = 1703251230386464775031/7812500000000000000
+[Step 08 Exact-Q a=1/300] PASS in 39283 ms
+  Cartan Rm=48 dRm=112 | Q0=29 monomials | P3=67 monomials | 36 Gram LDL^T checks
+  Q2_POLE_CAP_Q  = 105783379870328039432933/5000000000000000000000
+  C3_CUBIC_CAP_Q = 1703251230386464775031/7812500000000000000
+[Step 10 Exact-Q a=1/300] PASS in 8693 ms
+  Theorem F flattening: Pi<=0.882, C3<=9.9 (tf<=9.3215), C4a<=5.777, C4b_all<=5.812 (tf<=5.790), noA<=(1.175,1.291)
+  Weitzenbock/Bochner: 406296/25 > 15360 | 22 Kind-2 blocks > 0 on full (0,1) | deg-24 h(y) certified
+[Step 10 Exact-Q a=1/300] PASS in 8724 ms
+  Theorem F flattening: Pi<=0.882, C3<=9.9 (tf<=9.3215), C4a<=5.777, C4b_all<=5.812 (tf<=5.790), noA<=(1.175,1.291)
+  Weitzenbock/Bochner: 406296/25 > 15360 | 22 Kind-2 blocks > 0 on full (0,1) | deg-24 h(y) certified
+[Step 7-9 Clean-Room Core Model Certifier | a=1/300, s=1/12000, PER=150, R_MAX=180, threads=12]
+  [Step 7 init] Chebyshev/Legendre/contour/differential operators built in 4.48s
+  [SMOKE pole=6 q=29.00 kind=0] energy=18.6298536966 col=0.2953433569 row=18.9251970534 in 36.17s
+STEP07_SMOKE_CHECK=PASSED
+[Steps 10-14 Clean-Room Kappa & Banach Gate Certifier | a=1/300, s=1/12000, R9=0, receipts=0]
+[Step 11 Undifferentiated Field Envelopes & Annulus] (50.56s)
+  FAR_FIELD (A1_M)           <= 0.8242835095
+  A_M (U2)                   <= 1.1198005913
+  ANN_A05                    <= 1.1258518281
+  AU_04                      <= 1.1774044162
+  CI_FIELD (3a)              <= 1.3748732333
+  U_CORE [2a,0.05]           <= 2.0555110541
+  A1_X                       <= 0.8296749724
+  A_X                        <= 1.1243136196
+  B_X                        <= 2.0478265929
+[Step 10 Core Model-to-Manifold Discrepancy] (177.75s)
+  EN = E(y_chi)^(1/2)        <= 0.0000559228
+  ech |dy_chi(0.0498)|       <= 3.8721591593
+  rc rms(dy_chi,0.045)       <= 1.2589350692
+  E00(dy)                    <= 2.3013937476
+  E00(dy_chi)                <= 0.7771077221
+  yb fixed point             <= 0.2245418946
+  D  fixed point             <= 15.4678397355
+  e10 (R=0.10)               <= 5.2111550082
+  e09 (R=0.09)               <= 4.3112927042
+  PRICE_CORE                 <= 30.4903045873
+  PAIR_EXT_CORE              <= 5.8300922859
+[Step 12 Noncore 7D Enclosures (R9 = 0)] (0.02s)
+  PT_LOW                     <= 280.1552428651
+  PT_ADJ                     <= 127.5818629303
+  PT_FAR                     <= 84.9151908253
+  PAIR_LOW                   <= 25.6735991710
+  PAIR_ADJ                   <= 16.9365649676
+  PAIR_FAR                   <= 16.4690519783
+[Steps 13-14 Exact Rational Assembly & Banach Fixed-Point Gate]
+  PT_CORE                    <= 177.8172412024
+  PAIR_CORE                  <= 50.3852317026
+  KAPPA_P (4-zone point max) <= 280.1552428651
+  KAPPA_H (4-zone pair max)  <= 50.3852317026
+  KAPPA                      <= 331.8928006111
+  WITNESS_R                  == 1/1250
+  BANACH_L                   <= 0.000392253168
+  BANACH_MARGIN (self-map)   >= 0.000040750177 (> 0)
+  BANACH_SLOPE (contraction) <= 0.9174916369 (< 1)
+STEP06_14_KAPPA_A300=CERTIFIED (wall=228.32s)
+STEP06_14_CONTRACT_AND_BANACH_AUDIT=PASS (KAPPA<=331.892801, R=1/1250, MARGIN>=0.000040750, SLOPE<=0.917492 < 1, R9=0, receipts=0)
+ALL_PHASE1_TO_PHASE4_A300_CLEANROOM_CHECKS_PASSED=TRUE
+CROSS_TRACK_PARITY_A300=PASS (53/53 Lean ExactQ constants == certified data, 75/75 collar Q coeffs, 7/7 step07_09 poles, manuscript: refs=63, cites=24, tokens=81)
+CROSS_TRACK_PARITY_A300=PASS (53/53 Lean ExactQ constants == certified data, 75/75 collar Q coeffs, 7/7 step07_09 poles, manuscript: refs=63, cites=24, tokens=81)
+DETERMINISTIC_DAT_REPRODUCIBILITY=PASS (5/5 regenerated .dat contracts byte-identical; smoke mode (step07_09 pinned + Pole 6 Kind 0 live checked))
+
+=== [Track 4] Lean 4 Kernel-Checked Formalization (a = 1/300, s = 1/12000, r = 1/1250) ===
+✔ [2/9] Built G2Proof.ExactRat (844ms)
+✔ [3/9] Built G2Proof.ExactWitness (269ms)
+✔ [4/9] Built G2Proof.JoyceTopology (263ms)
+✔ [5/9] Built G2Proof.RealField (295ms)
+✔ [6/9] Built G2Proof.BanachContraction (270ms)
+✔ [7/9] Built G2Proof.Theorem1AndCorollary2 (394ms)
+ℹ [8/9] Built G2Proof (161ms)
+info: G2Proof.lean:9:0: 'G2Proof.Witness.gl7_k13_lt_H3' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:10:0: 'G2Proof.Witness.step5_scaling_box_strict' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:11:0: 'G2Proof.Witness.four_zone_radial_cover' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:12:0: 'G2Proof.Witness.core_pt_exact_4sum' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:13:0: 'G2Proof.Witness.core_pr_exact_4sum' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:14:0: 'G2Proof.Witness.kappa_assembly_exact' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:15:0: 'G2Proof.Witness.radius_strict_lt' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:16:0: 'G2Proof.Witness.selfmap_strict' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:17:0: 'G2Proof.Witness.slope_strict_lt_one' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:18:0: 'G2Proof.Witness.conservative_H3_banach_holds' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:19:0: 'G2Proof.Topology.conj_alpha_eq_joyce' does not depend on any axioms
+info: G2Proof.lean:20:0: 'G2Proof.Topology.conj_beta_eq_joyce' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:21:0: 'G2Proof.Topology.conj_gamma_eq_joyce' depends on axioms: [propext, Quot.sound]
+info: G2Proof.lean:22:0: 'G2Proof.Topology.van_kampen_surgery_simply_connected' does not depend on any axioms
+info: G2Proof.lean:23:0: 'G2Proof.Banach.exists_unique_fixed_point_closed_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G2Proof.lean:24:0: 'G2Proof.Main.section6_gauge_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G2Proof.lean:25:0: 'G2Proof.Main.theorem1_torsion_free_G2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G2Proof.lean:26:0: 'G2Proof.Main.corollary2_full_G2_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9 jobs).
+'G2Proof.Witness.gl7_k13_lt_H3' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.step5_scaling_box_strict' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.four_zone_radial_cover' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.core_pt_exact_4sum' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.core_pr_exact_4sum' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.kappa_assembly_exact' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.radius_strict_lt' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.selfmap_strict' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.slope_strict_lt_one' depends on axioms: [propext, Quot.sound]
+'G2Proof.Witness.conservative_H3_banach_holds' depends on axioms: [propext, Quot.sound]
+'G2Proof.Topology.conj_alpha_eq_joyce' does not depend on any axioms
+'G2Proof.Topology.conj_beta_eq_joyce' depends on axioms: [propext, Quot.sound]
+'G2Proof.Topology.conj_gamma_eq_joyce' depends on axioms: [propext, Quot.sound]
+'G2Proof.Topology.van_kampen_surgery_simply_connected' does not depend on any axioms
+'G2Proof.Banach.exists_unique_fixed_point_closed_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G2Proof.Main.section6_gauge_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G2Proof.Main.theorem1_torsion_free_G2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G2Proof.Main.corollary2_full_G2_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN4_STATIC_AND_AXIOM_AUDIT=PASS (7 Lean files, 0 sorry, 0 admit, 0 custom axiom, 0 native_decide)
+SHA256_MANIFEST_A300=PASS (112/112 tracked repository files verified)
+
+ALL_A300_CLEANROOM_FOUR_TRACKS_PASSED=TRUE

@@ -1,0 +1,21 @@
+{
+  "scale": "1/300",
+  "trial_kind": "ZERO_SMOOTH_EXACT",
+  "interface_premises_count": 0,
+  "W_EXACT_Q": "0/1",
+  "D0_CERT_Q": "3748444179309/125000000000000000",
+  "D0_CERT_dec": "0.000029987553435",
+  "D0_CAP_Q": "3/100000",
+  "D0_CAP_dec": "0.000030",
+  "step2_sqrt_tau2_dec": "0.000029987553435",
+  "worst_collar_cell_index": 457,
+  "strata": {
+    "core_q": "0/1",
+    "collar_q": "3748444179309/125000000000000000",
+    "collar_dec": "0.000029987553435",
+    "outer_tube_q": "178776953/500000000000000000",
+    "outer_tube_dec": "0.000000000357554",
+    "far_ext_q": "309348549/1000000000000000000",
+    "far_ext_dec": "0.000000000309349"
+  }
+}
