@@ -14,8 +14,8 @@
       "line_locator_basis": "inclusive line numbers in G12-frozen paper_a300.tex"
     },
     "g2_a300_harness_run/G14_companion/G2_A300_Companion.md": {
-      "sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
-      "lines": 994
+      "sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
+      "lines": 992
     }
   },
   "entry_count": 60,
@@ -1232,10 +1232,6 @@
       {
         "id": "NC-NO-LLM-IN-VERIFICATION",
         "text": "No language model runs inside any verification program, and no numerical bound is taken from a language-model output."
-      },
-      {
-        "id": "NC-PENDING-HUMAN-SIGNOFF",
-        "text": "Human author sign-off on the G12 linear read-through, G14 claim review, plain-language audience review, and human transfer assessment remains open prior to public release."
       }
     ],
     "allowed_companion_only_numbers": [
@@ -1402,7 +1398,7 @@
         "id": "DOC",
         "kind": "DOCUMENT",
         "artifact_path": "g2_a300_harness_run/G14_companion/G2_A300_Companion.pdf",
-        "source_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "source_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "coverage_ids": [
           "LB01",
           "LB02",
@@ -1443,7 +1439,7 @@
         "id": "DECK",
         "kind": "DECK",
         "artifact_path": "g2_a300_harness_run/G14_companion/G2_A300_Slides.pdf",
-        "source_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "source_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "coverage_ids": [
           "LB01",
           "LB02",
@@ -1473,7 +1469,7 @@
         "id": "INTERACTIVE",
         "kind": "INTERACTIVE",
         "artifact_path": "g2_a300_harness_run/G14_companion/G2_A300_Interactive_Lab.html",
-        "source_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "source_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "coverage_ids": [
           "LB01",
           "LB02",
@@ -1705,8 +1701,8 @@
       {
         "path": "g2_a300_harness_run/G14_companion/G2_A300_Companion.md",
         "kind": "MARKDOWN",
-        "sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
-        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
+        "generated_from_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_comp_md_text.md"
@@ -1723,8 +1719,8 @@
       {
         "path": "g2_a300_harness_run/G14_companion/G2_A300_Companion.pdf",
         "kind": "PDF",
-        "sha256": "08bb80cb17b2d71dcdb821105bd9b41978f454a336d3700853b999b79abd2b82",
-        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "sha256": "5c70d9dfeb95ef367d3777ba16354bff90769da5cec18477a894f0c276337243",
+        "generated_from_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_comp_pdf_text.md"
@@ -1741,8 +1737,8 @@
       {
         "path": "g2_a300_harness_run/G14_companion/G2_A300_Companion_Interleaved.pdf",
         "kind": "PDF",
-        "sha256": "4bbed2554207740a85f4e4909c9b059a41af0bcccc39f6d2c2454bb9112b38af",
-        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "sha256": "4b4deb5286dacc02b4b5d4e52aa73a1227c9b2cc62e3267603b7cb94f0232f24",
+        "generated_from_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_inter_pdf_text.md"
@@ -1759,8 +1755,8 @@
       {
         "path": "g2_a300_harness_run/G14_companion/G2_A300_Study_Guide.md",
         "kind": "MARKDOWN",
-        "sha256": "8d089dd8e7ef797ebbb16ff62c8c9b8f02606f54472fdde4952085611a8f3079",
-        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "sha256": "a9c7ef1f52360befbe5752e6b0aaddea4ece93ba6dee821942780634b1687ed9",
+        "generated_from_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_sg_md_text.md"
@@ -1777,8 +1773,8 @@
       {
         "path": "g2_a300_harness_run/G14_companion/G2_A300_Study_Guide.pdf",
         "kind": "PDF",
-        "sha256": "211c573e2f23efea313ba0156e1f8ee7ff80751ecdc49481466feb4200cd0a4d",
-        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "sha256": "40cac6e33229216d405b1b5eb0a545147589f09eb1232ffe8422a0e9b0166cdf",
+        "generated_from_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_sg_pdf_text.md"
@@ -1795,8 +1791,8 @@
       {
         "path": "g2_a300_harness_run/G14_companion/G2_A300_Slides.pdf",
         "kind": "PDF",
-        "sha256": "fd23f76207421680c0295a10b4be7914bdd38f99e5b1c87ba902dd68e89038dd",
-        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "sha256": "c265cbc098e2a285e308a75f5aaff50373fe2b2b068c6422ec0e882bf49c9ca6",
+        "generated_from_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_slides_text.md"
@@ -1813,8 +1809,8 @@
       {
         "path": "g2_a300_harness_run/G14_companion/G2_A300_Interactive_Lab.html",
         "kind": "HTML",
-        "sha256": "a88c065d2f842b6e86de72105f1bb645238d27193c46de675e3e30be5528cb2c",
-        "generated_from_companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+        "sha256": "c50b5f3a3874714051a00d2886c633c640cade597051224fbf94cc6922c1428f",
+        "generated_from_companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "g2_a300_harness_run/G14_companion/qa/qa_lab_text.md"

@@ -1,10 +1,10 @@
 # Complete Educational Companion: Torsion-Free G2 Metric Existence Proof at a = 1/300
 
-> **G14 RELEASE NOTICE (OPEN HUMAN ROWS): Locked to G12-frozen manuscript (paper_a300.tex SHA-256 5ca342cf10e2; paper_a300.pdf SHA-256 e2492d3fa781; 2026-12-09). Machine checks green; human G12 read-through, human G14 claim review, human plain-language audience review, and human 12-item transfer assessment remain PENDING.**
+> **Editorial status: Locked to manuscript paper_a300.tex (SHA-256 5ca342cf10e2; paper_a300.pdf SHA-256 e2492d3fa781; 2026-12-09). Automated alignment, claim-coverage, readability, and rendering checks passed; independent human reader review and transfer-assessment scoring have not yet been recorded.**
 
 ## How to read this complete companion
 
-Audience: An intelligent adult reader with college calculus and linear algebra who has never studied G2 manifolds, Eguchi-Hanson spaces, or interval-arithmetic computer-assisted proofs. This companion walks through the entire G12-frozen manuscript (`g2_a300_cleanroom/manuscript/paper_a300.tex`, 635 lines, 17 pages A4) in exact reading order, one passage at a time. The sixty passages are numbered `P01` through `P60` in sequential reading order so you can cross-check any paragraph, theorem, certificate, or table directly against the paper. Each passage tells you where you are in the paper, what that passage is doing in the argument, how it works in ordinary everyday language, what level of evidence stands behind it, what common mistake to avoid, and one worked hand check you can verify yourself. For a shorter twelve-lesson guided route with a visual glossary and full transfer workbook, see `G2_A300_Study_Guide.md` (and `G2_A300_Study_Guide.pdf`).
+Audience: An intelligent adult reader with college calculus and linear algebra who has never studied G2 manifolds, Eguchi-Hanson spaces, or interval-arithmetic computer-assisted proofs. This companion walks through the complete manuscript (`manuscript/paper_a300.tex`, 635 lines, 17 pages A4) in exact reading order, one passage at a time. The sixty passages are numbered `P01` through `P60` in sequential reading order so you can cross-check any paragraph, theorem, certificate, or table directly against the paper. Each passage tells you where you are in the paper, what that passage is doing in the argument, how it works in ordinary everyday language, what level of evidence stands behind it, what common mistake to avoid, and one worked hand check you can verify yourself. For a shorter twelve-lesson guided route with a visual glossary and full transfer workbook, see `G2_A300_Study_Guide.md` (and `G2_A300_Study_Guide.pdf`).
 
 **Global nonclaims (hold across the entire companion and manuscript):**
 
@@ -15,8 +15,6 @@ Audience: An intelligent adult reader with college calculus and linear algebra w
 - **NC-LEAN-TCB-BOUNDARY.** Lean 4 does not re-verify the continuum PDE bounds from first principles; it checks the exact rational witness, topology, Banach contraction, gauge removal, and assembly, while Tracks 1 through 3 in Python and C11 certify the continuum bounds.
 
 - **NC-NO-LLM-IN-VERIFICATION.** No language model runs inside any verification program, and no numerical bound is taken from a language-model output.
-
-- **NC-PENDING-HUMAN-SIGNOFF.** Human author sign-off on the G12 linear read-through, G14 claim review, plain-language audience review, and human transfer assessment remains open prior to public release.
 
 ## Abstract and Front Matter
 

@@ -1,6 +1,6 @@
 # Study Guide: Proving a Closed Torsion-Free G2 Metric Exists at a = 1/300
 
-> **G14 RELEASE NOTICE (OPEN HUMAN ROWS): Locked to G12-frozen manuscript (paper_a300.tex SHA-256 5ca342cf10e2; paper_a300.pdf SHA-256 e2492d3fa781; 2026-12-09). Machine checks green; human G12 read-through, human G14 claim review, human plain-language audience review, and human 12-item transfer assessment remain PENDING.**
+> **Editorial status: Locked to manuscript paper_a300.tex (SHA-256 5ca342cf10e2; paper_a300.pdf SHA-256 e2492d3fa781; 2026-12-09). Automated alignment, claim-coverage, readability, and rendering checks passed; independent human reader review and transfer-assessment scoring have not yet been recorded.**
 
 ## Start Here: What This Guide Gives You
 
@@ -180,7 +180,6 @@ This study guide is a complete, self-contained guided tour of Patrick Iben's *A 
 - **NC-SINGLE-MANIFOLD-SCALE.** The certificate proves existence only on this single closed Joyce manifold M at the fixed scale a = 1/300, and does not certify other scales or other manifolds.
 - **NC-LEAN-TCB-BOUNDARY.** Lean 4 does not re-verify the continuum PDE bounds from first principles; it checks the exact rational witness, topology, Banach contraction, gauge removal, and assembly, while Tracks 1 through 3 in Python and C11 certify the continuum bounds.
 - **NC-NO-LLM-IN-VERIFICATION.** No language model runs inside any verification program, and no numerical bound is taken from a language-model output.
-- **NC-PENDING-HUMAN-SIGNOFF.** Human author sign-off on the G12 linear read-through, G14 claim review, plain-language audience review, and human transfer assessment remains open prior to public release.
 
 ## Locked 12-Item Transfer Assessment, Full Answer Key, and Teach-Back Rubric
 

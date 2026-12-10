@@ -7,7 +7,7 @@
     "entry_count": 60,
     "schema_version": "g14-companion-manifest/v2",
     "manuscript_sha256": "5ca342cf10e2aed1c79a0d634633aceccabd31596be25fab0e56c1705c652a28",
-    "companion_sha256": "e3484a74efdddac9d42424a0d9bfa4384dad142eb614e22fe1e39aede6f4d53a",
+    "companion_sha256": "b5b8b11e838223f5a91f430a026af368a878c1290c4612d8c6748eabf07e07b6",
     "g9_claims_ingested": 16,
     "load_bearing_claims": 13,
     "g9_claims": 16,
@@ -62,7 +62,7 @@
       "message": "All schema-v2 G14 domains were evaluated"
     }
   ],
-  "checked_at": "2026-12-10T02:47:57+00:00",
+  "checked_at": "2026-12-10T03:49:38+00:00",
   "inputs": {
     "manuscript": "manuscript/paper_a300.tex",
     "companion": "education/G2_A300_Companion.md",

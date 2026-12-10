@@ -39,7 +39,7 @@ Individual phase runners (`replay_phase1.sh` through `replay_phase4.sh`) are als
 
 ## Educational Companion Suite (`education/`)
 
-For readers, referees, students, and non-specialists who want a line-by-line plain-English walkthrough of the proof alongside the formal manuscript, [`education/`](education/README.md) ships 7 multimodal deliverables covering 100% of `manuscript/paper_a300.tex` (`60` passages, `43,582` words, Flesch-Kincaid grade `6.23`, `0` automated gate errors; 5 human sign-off rows remain `PENDING` and are disclosed transparently on every artifact):
+For readers, referees, students, and non-specialists who want a line-by-line plain-English walkthrough of the proof alongside the formal manuscript, [`education/`](education/README.md) ships 7 multimodal deliverables covering 100% of `manuscript/paper_a300.tex` (`60` passages, Flesch-Kincaid grade `6.23`, `0` automated verification errors; independent human reader review and transfer-assessment scoring have not yet been recorded):
 
 - **[Full 60-Passage Companion (PDF, 81 pp)](education/G2_A300_Companion.pdf)** | **[Markdown](education/G2_A300_Companion.md)**
 - **[Interleaved Companion with Compiled Manuscript Equations (PDF, 98 pp)](education/G2_A300_Companion_Interleaved.pdf)**

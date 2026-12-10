@@ -1,8 +1,8 @@
-# Educational Companion Suite (G14) for Joyce $G_2$ at $a = 1/300$
+# Educational Companion Suite for Joyce $G_2$ at $a = 1/300$
 
-This folder contains the complete 7-artifact multimodal educational companion suite built as a plain-language, passage-by-passage cross-validation of every substantive line (`1..635`) of [`manuscript/paper_a300.tex`](../manuscript/paper_a300.tex).
+This folder contains the complete 7-artifact multimodal educational companion suite built as a plain-language, passage-by-passage walkthrough of every substantive line (`1..635`) of [`manuscript/paper_a300.tex`](../manuscript/paper_a300.tex).
 
-> **Honest Gate Status (`EXIT 2 PARTIAL`, `0 ERROR`s):** All automated checks in [`g14_receipt_2026-12-09.json`](g14_receipt_2026-12-09.json) pass with zero errors (`60/60` passages covering `100%` of nonblank manuscript lines, `0` unaccounted lines, `16/16` claim inventory coverage, `13/13` load-bearing claims, `14/14` glossary terms literally defined on first use, Flesch-Kincaid grade `6.23 <= 10`, max sentence `23 <= 25` words, `0` LaTeX overfull boxes across `211` total PDF pages). Five human sign-off rows remain explicitly `PENDING` (independent human claim review, plain-language audience review, scored 12-item transfer assessment, human transfer verdict, and final G12 human sign-off) and are displayed transparently on every deliverable.
+> **Editorial & Automated Verification Status:** Locked to `manuscript/paper_a300.tex` (`sha256: 5ca342cf10e2...`). All automated checks in [`g14_receipt_2026-12-09.json`](g14_receipt_2026-12-09.json) passed with zero errors (`60/60` passages covering `100%` of nonblank manuscript lines, `0` unaccounted lines, `16/16` claim inventory coverage, `13/13` load-bearing claims, `14/14` glossary terms literally defined on first use, Flesch-Kincaid grade `6.23 <= 10`, max sentence `23 <= 25` words, `0` LaTeX overfull boxes across `211` total PDF pages). Independent human reader review and transfer-assessment scoring have not yet been recorded (recorded as `PARTIAL` / exit code `2` in the receipt).
 
 ## Deliverables (7 Artifacts)
 
