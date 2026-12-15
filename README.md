@@ -2,9 +2,9 @@
 
 **How small is “sufficiently small”?** Joyce’s construction works when the scale of the repair is small enough. This paper gives an explicit scale, **a = 1/300**, and bounds the correction needed to reach a torsion-free geometry.
 
-**[Video tutorial · 5:16](https://patrickiben.github.io/patrickiben/g2/tutorial/transcript.html)** · **[Interactive module](https://patrickiben.github.io/patrickiben/g2/)** · **[Educational companion (PDF)](education/G2_A300_Companion.pdf)** · [Chapters and transcript](https://patrickiben.github.io/patrickiben/g2/tutorial/transcript.html)
+**[YouTube tutorial · 5:16](https://youtu.be/dUPDVfj7xZI)** · **[Interactive module](https://patrickiben.github.io/patrickiben/g2/)** · **[Educational companion (PDF)](education/G2_A300_Companion.pdf)** · [Chapters and transcript](https://patrickiben.github.io/patrickiben/g2/tutorial/transcript.html)
 
-<a href="https://patrickiben.github.io/patrickiben/g2/tutorial/transcript.html"><img src="https://raw.githubusercontent.com/patrickiben/patrickiben/main/docs/g2/tutorial/cover.png" width="448" alt="Watch G₂ Geometry: How Small Is Small Enough?"></a>
+<a href="https://youtu.be/dUPDVfj7xZI"><img src="https://raw.githubusercontent.com/patrickiben/patrickiben/main/docs/g2/tutorial/cover.png" width="448" alt="Watch G₂ Geometry: How Small Is Small Enough?"></a>
 
 **Try it yourself.** In the [seven-point diagram](https://patrickiben.github.io/patrickiben/g2/), select −356 to see the circle. In the [contraction lab](https://patrickiben.github.io/patrickiben/g2/tutorial/lab.html#sec-sandbox), raise the starting defect to 1.15×. The margin turns negative while the slope stays below one. Which part of the argument loses its guarantee?
 
