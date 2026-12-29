@@ -10,6 +10,8 @@
 
 [Read the paper](manuscript/paper_a300.pdf) · [Run the verification](#one-command-end-to-end-verification) · [Study guide, slides and companion materials](education/README.md)
 
+**Related work.** The [G₂ interval project](https://github.com/patrickiben/joyce-g2-interval) follows the period as the scale varies from 1/300 to 1/100. [Watch the interval tutorial](https://youtu.be/aqZXUMOGEQg) or [explore the interactive lab](https://patrickiben.github.io/joyce-g2-interval/education/Marked_G2_Interactive_Lab.html).
+
 ## Fixed-scale existence proof at $a = 1/300$
 
 [![Zenodo Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25029990.svg)](https://doi.org/10.5281/zenodo.25029990)
