@@ -1,6 +1,8 @@
 # G₂ geometry on a Joyce manifold
 
-**How small is “sufficiently small”?** Joyce’s construction works when the scale of the repair is small enough. This paper gives an explicit scale, **a = 1/300**, and bounds the correction needed to reach a torsion-free geometry.
+**How small is “sufficiently small”?** Joyce’s construction gives a metric with full G₂ holonomy when the scale of the repair is small enough. This paper gives a concrete answer on one closed seven-dimensional manifold, **a = 1/300**.
+
+The proof starts with an approximate geometry and bounds the correction needed to make it torsion-free. The verification kit brings together rigorous numerical bounds, exact arithmetic and Lean 4 proofs of selected steps. The [paper](manuscript/paper_a300.pdf) explains how the estimates apply to the geometry.
 
 **[YouTube tutorial · 5:16](https://youtu.be/dUPDVfj7xZI)** · **[Interactive module](https://patrickiben.github.io/patrickiben/g2/)** · **[Educational companion (PDF)](education/G2_A300_Companion.pdf)** · [Chapters and transcript](https://patrickiben.github.io/patrickiben/g2/tutorial/transcript.html)
 
